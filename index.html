@@ -134,6 +134,9 @@ mark.p-top,mark.p-sup,mark.p-end{border-radius:6px;padding:0 4px}.p-top{backgrou
 .pcard{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:18px;overflow:hidden;margin:10px 0;box-shadow:0 3px 12px rgba(0,0,0,.08);border-top:5px solid #4f72d6}.pcard img{width:100%;max-height:260px;object-fit:cover}.pcard>div{padding:10px 14px}
 .alertbox{position:fixed;inset:0;z-index:85;background:rgba(30,10,60,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 .alertbox .card{max-width:380px;width:100%;margin:0;text-align:center}
+.srcbox{background:linear-gradient(145deg,color-mix(in srgb,var(--ga,#7e4fd0) 14%,#fff),#fff);border:1.5px solid var(--ga,#7e4fd0);border-radius:18px;padding:14px;margin:14px 0}
+.srcbox blockquote{margin:6px 0 10px;padding:8px 12px;border-inline-start:4px solid var(--ga,#7e4fd0);background:rgba(255,255,255,.7);border-radius:10px;font-style:italic}
+.ytbtn{display:inline-flex;align-items:center;gap:6px;background:#d92d20;color:#fff;text-decoration:none;padding:8px 14px;border-radius:99px;font:700 13px Tajawal;margin-top:4px;box-shadow:0 3px 10px rgba(217,45,32,.25)}
 </style></head><body>
 <div class="top"><b>English Path</b><span class="gem" id="gc" style="display:none"></span><button class="pill" id="snd">🎵 الصوت</button><button class="pill" id="sup">🔐 بوابة المشرفة</button></div>
 <div class="wrap" id="app"></div>
@@ -178,26 +181,23 @@ const GATES=[
 {n:"مصنع الجمل",e:"Sentence Structure",i:"🚂",c:"#7f9be0"},
 {n:"بوصلة الأزمنة والقواعد",e:"Tenses & Grammar",i:"🧭",c:"#b57bd6"},
 {n:"مختبر الكتابة والإتقان",e:"Writing & Final Challenge",i:"✍️",c:"#e0a64f"}];
-const SOON=["Nouns وVerbs وAdjectives…","النهايات: tion / ment / able / ful","Subject Pronouns وWho / Where / Why","القطار المرتب وترتيب الكلمات","am-is-are وPresent وPast Simple","هرم الفقرة وكتابة فقرتك والشهادة"];
-const L1=[
-{sm:"الحرف له اسم وصوت، ونقرأ الكلمة بأصوات حروفها.",t:"الحروف: الاسم والصوت",b:"في الإنجليزية 26 حرفًا، ولكل حرف <b>اسم</b> و<b>صوت</b>، وهما مختلفان. الحرف B اسمه «بي» لكن صوته في bat هو /b/ مختصر.",s:"اسم الحرف للتعريف به، وصوته للقراءة. عند قراءة كلمة استخدمي الصوت لا الاسم.",x:[["cat","c = /k/ وليس «سي»"],["sun","s = /s/"],["dog","d = /d/"]],er:"لا نقرأ cat «سي-إيه-تي». نقرؤها بأصواتها: /k/ + /æ/ + /t/.",q:["بما نقرأ الكلمة: باسم الحرف أم بصوته؟",["بصوته","باسمه"],0]},
-{sm:"المتحركة a e i o u فقط، وبقية الحروف ساكنة.",t:"الحروف المتحركة والساكنة",b:"الحروف المتحركة (Vowels) خمسة: <span class=en>a e i o u</span>. وبقية الحروف ساكنة (Consonants). لا تكتمل المقطع الصوتي غالبًا إلا بحرف متحرك.",s:"احفظي «a e i o u» ثم صنّفي أي كلمة: كم متحركًا فيها؟ هذا عدد مقاطعها تقريبًا.",x:[["apple","a متحرك"],["bus","u متحرك"],["milk","i متحرك"]],er:"الحرف y قد يعمل كمتحرك في كلمات مثل my وhappy، وسندرسه لاحقًا.",q:["أي حرف متحرك؟",["b","e","t"],1]},
-{sm:"e في آخر الكلمة صامتة وتجعل المتحرك قبلها طويلًا، وللقاعدة استثناءات مثل have.",t:"المتحرك القصير والطويل واستراتيجية e السحرية",b:"المتحرك قصير في cap وkit وhop، ويصير طويلًا (ينطق باسمه) عند إضافة e في آخر الكلمة: cape وkite وhope.",s:"e السحرية: لا تُنطق، لكنها تجعل المتحرك قبلها يقول اسمه.",x:[["cap → cape","a قصير ← طويل",["cap","cape"]],["kit → kite","i قصير ← طويل",["kit","kite"]],["hop → hope","o قصير ← طويل",["hop","hope"]],["cut → cute","u قصير ← طويل",["cut","cute"]]],er:"لا نقول «كايتي» لكلمة kite، فـ e صامتة. وانتبهي أن للقاعدة استثناءات مثل have وgive: فيهما e في الآخر لكن المتحرك قصير.",q:["أي كلمة فيها صوت a طويل؟",["cap","cake","cat"],1]},
-{sm:"sh وch وth وph حرفان معًا يصنعان صوتًا واحدًا.",t:"الأصوات المركبة",b:"حرفان معًا قد يصنعان صوتًا واحدًا جديدًا:<ul><li><b>sh</b> = /ʃ/ في ship</li><li><b>ch</b> = /tʃ/ في chair</li><li><b>th</b> = /θ/ في think، و/ð/ في this</li><li><b>ph</b> = /f/ في phone</li></ul>",s:"عاملي الحرفين كوحدة واحدة ولا تفصليهما.",x:[["ship","sh"],["chair","ch"],["think","th"],["phone","ph = f"]],er:"th ليست «ت» ولا «ز»، ضعي طرف اللسان بين الأسنان.",q:["ph في phone تُنطق مثل:",["p","f","h"],1]},
-{sm:"بعض الحروف لا تُنطق، والمقطع كتلة فيها حرف متحرك.",t:"الحروف الصامتة والمقاطع",b:"بعض الحروف تُكتب ولا تُنطق:<ul><li><b>k</b> في knife</li><li><b>b</b> في lamb</li><li><b>w</b> في write</li></ul>والمقطع الصوتي كتلة فيها حرف متحرك:<ul><li>sis-ter</li><li>ba-na-na</li></ul>",s:"قسّمي الكلمة الطويلة إلى مقاطع صغيرة ثم اقرئيها واحدًا واحدًا.",x:[["knife","k صامتة"],["lamb","b صامتة"],["banana","ba-na-na"]],er:"لا يوجد قانون يغطي كل الكلمات، فالصامتة تُحفظ بالتدريب والاستماع.",q:["أي حرف صامت في knife؟",["k","n","f"],0]}];
-const QB=[
-["في أي كلمة يُنطق صوت /dʒ/؟",["goat","giraffe","game"],1,"g قبل i/e/y قد تُنطق /dʒ/ كما في giraffe."],
-["أي كلمة فيها a طويل؟",["cap","cake","cat"],1,"cake فيها e السحرية."],
-["أي حرف متحرك؟",["m","o","t"],1,"o من a e i o u."],
-["ph في phone تُنطق:",["/f/","/p/","/h/"],0,"ph = /f/."],
-["الحرف الصامت في knife:",["k","i","f"],0,"k لا تُنطق."],
-["نقرأ الكلمات بـ:",["أسماء الحروف","أصواتها"],1,"القراءة بالأصوات."],
-["كم مقطعًا في banana؟",["2","3","4"],1,"ba-na-na."],
-["hop → hope: الصوت يصبح:",["o طويل","o قصير","a طويل"],0,"e السحرية."],
-["sh في ship صوتها:",["/ʃ/","/s/","/tʃ/"],0,"sh = /ʃ/."],
-["أي كلمة فيها ch؟",["chair","ship","think"],0,"chair."]];
-const TH=[["#7e4fd0","#f3eefd","#e5dbfa","#3b1d70"],["#2a9bb0","#eaf7f9","#cdeaf0","#12535f"],["#d9768f","#fdf0f3","#f8d9e1","#7a2a40"],["#4f72d6","#eef3fe","#d6e1fb","#1f3a82"],["#4fae8c","#edf8f4","#d0ede3","#1d5c47"],["#4a54a8","#eff0fa","#d6d9f1","#232a6b"],["#b99a63","#faf5ec","#eee1c8","#5e4721"],["#e8896f","#fff3ee","#fbd9cc","#7a3322"]];
-function setTheme(i){CURG=(i>=0&&i<7)?i:-1;const b=document.body,t=TH[i];b.classList.toggle("in-gate",!!t);if(t)["--ga","--gl","--gm","--gd"].forEach((v,j)=>b.style.setProperty(v,t[j]))}
+
+const GATE_SOURCES=[
+{q:"«الأصوات هي المفاتيح الذهبية التي تفتح أبواب القراءة بطلاقة وثقة».",bk:"من مرجع: Phonics from A to Z — Wiley Blevins",yt:"https://www.youtube.com/watch?v=ZkzwAt-TPro",ytt:"فيديو: أصوات الحروف الإنجليزية (Sounds of the Alphabet)"},
+{q:"«الكلمات هي عملة التواصل؛ كلما تعلمتِ كلمة في جملة امتلكتِ فكرة جديدة».",bk:"من كتاب: Word Power Made Easy — Norman Lewis",yt:"https://www.youtube.com/watch?v=nvK5EzfuAIs",ytt:"فيديو: استنتاج معاني المفردات من السياق (Context Clues)"},
+{q:"«معرفة وظيفة كل كلمة في الجملة تحوّل القراءة من تخمين إلى فهم عميق».",bk:"من مرجع: English Grammar in Use — Raymond Murphy",yt:"https://www.youtube.com/watch?v=7zRih61HCZs",ytt:"فيديو: أقسام الكلام الأربعة بالرسوم التوضيحية"},
+{q:"«الضمائر تمنح لغتكِ الرشاقة، وأدوات الاستفهام تفتح لكِ أبواب المعرفة».",bk:"من مرجع: Basic English Grammar — Betty Azar",yt:"https://www.youtube.com/watch?v=x_4AjSwTXdc",ytt:"فيديو: شرح أدوات الاستفهام (Wh- Questions)"},
+{q:"«الجملة الإنجليزية كالقطار المنضبط؛ لكل عربة مكانها المحدد ليصل المعنى بوضوح».",bk:"من كتاب: The Elements of Style — Strunk & White",yt:"https://www.youtube.com/watch?v=OserH3YLBgg",ytt:"فيديو: بناء الجملة الإنجليزية (Subject - Verb - Object)"},
+{q:"«الأزمنة هي بوصلة الحديث؛ تحدد بدقة متى وقعت القصة ومتى ستستمر».",bk:"من مرجع: Practical English Usage — Michael Swan",yt:"https://www.youtube.com/watch?v=i8XwW41P4Xg",ytt:"فيديو: الأزمنة البسيطة الثلاثة (Present, Past & Future)"},
+{q:"«الكتابة هي التفكير على الورق؛ ابدئي بفكرة واضحة وستتبعها الكلمات».",bk:"من كتاب: On Writing Well — William Zinsser",yt:"https://www.youtube.com/watch?v=2R-9T9TgGnE",ytt:"فيديو: كيف تكتبين فقرة مترابطة (Paragraph Writing)"}
+];
+function srcBoxHTML(gi){
+  const s=GATE_SOURCES[gi];if(!s)return"";
+  return`<div class="srcbox"><b>📚 إثراء واقتباس البوابة</b><blockquote>${esc(s.q)}<br><small style="color:var(--mut);font-style:normal">— ${esc(s.bk)}</small></blockquote><a class="ytbtn" href="${s.yt}" target="_blank" rel="noopener">▶ ${esc(s.ytt)}</a></div>`;
+}
+function allSourcesHTML(){
+  return GATE_SOURCES.map((s,i)=>`<div class="srcbox" style="--ga:${TH[i][0]}"><b>البوابة ${i+1}: ${esc(GATES[i].n)}</b><blockquote>${esc(s.q)}<br><small style="color:var(--mut);font-style:normal">— ${esc(s.bk)}</small></blockquote><a class="ytbtn" href="${s.yt}" target="_blank" rel="noopener">▶ ${esc(s.ytt)}</a></div>`).join("");
+}
 const toTop=()=>{requestAnimationFrame(()=>window.scrollTo({top:0}));try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}injectNav()};
 const $=s=>document.querySelector(s);
 let U=null,S={sound:true,vol:.6,rate:.85};
@@ -243,6 +243,7 @@ let k=(U.rec.pos&&U.rec.pos.g===0&&U.rec.pos.k)||0;
 function lesson(){const l0=L1[k],l={...l0,q:sh3(l0.q)};U.rec.pos={g:0,k};saveU();$("#app").innerHTML=`<div class="card" style="border-top:7px solid ${GATES[0].c}"><small>البوابة 1 · الدرس ${k+1} من ${L1.length}</small><div class="bar" style="margin:6px 0 14px"><i style="width:${(k+1)/L1.length*100}%"></i></div>
 <h2>${l.t}</h2><p>${fx(l.b)}</p><div class="tip">💡 <b>الاستراتيجية:</b> ${fx(l.s)}</div>${l.sm?`<div class="sum">📌 <b>الخلاصة:</b> ${fx(l.sm)}</div>`:""}<h3>أمثلة</h3>${l.x.map(e=>`<div class="ex"><span><span class="en">${e[0]}</span> — ${fx(e[1])}</span><span>${(e[2]||[e[0]]).map(w=>`<button class="sp" data-s="${w}">🔊 ${e[2]?w:""}</button>`).join(" ")}</span></div>`).join("")}
 <div class="err">⚠️ <b>خطأ شائع:</b> ${fx(l.er)}</div><h3>تدريب سريع</h3><p>${fx(l.q[0])}</p><div id="qq">${l.q[1].map((o,j)=>`<button class="opt" data-j="${j}">${fx(o)}</button>`).join("")}</div>
+${k===L1.length-1?srcBoxHTML(0):""}
 <div class="nav"><button class="sec" id="pv">السابق</button><button class="sec" id="hm">البوابات</button><button class="main" id="nx">${k==L1.length-1?"الذهاب للمختبر":"التالي"}</button></div></div>`+foot();
 toTop();document.querySelectorAll(".sp").forEach(b=>b.onclick=()=>say(b.dataset.s));
 const AK="0-"+k,A=U.rec.act=U.rec.act||{};if(A[AK]!==undefined)document.querySelectorAll("#qq .opt")[l.q[2]].classList.add("r");
@@ -317,7 +318,7 @@ const ACC2=[["أي جملة تستخدم الكلمة المناسبة للسي�
 const ACT2=[{q:"ما معنى كلمة tiny؟",o:["صغير جدًا","كبير جدًا","سريع"],a:0,e:"tiny تعني صغيرًا جدًا.",m:"tiny"},{q:"اختاري الكلمة المناسبة: I ___ to music every day.",o:["listen","hear","look"],a:0,e:"نقول listen to عندما ننصت بقصد.",m:"listen"},{w:"friend",m:"صديقة"},{q:"اختاري مرادف big:",o:["large","tiny","cold"],a:0,e:"large وbig متقاربتان.",m:"big"},{q:"اختاري ضد happy:",o:["sad","glad","big"],a:0,e:"sad عكس happy، وglad مرادف لها.",m:"happy"},{q:"أي كلمة لا تنتمي إلى المجموعة التقنية؟",o:["banana","screen","password"],a:0,e:"banana فاكهة.",m:"banana"},{w:"because",m:"لأن"},{s:"tablet"}];
 function gateGen(gi,L2,ACT2,Q5,SPD2,ACC2,mix){let k=(U.rec.pos&&U.rec.pos.g===gi&&U.rec.pos.k)||0;
 function lesson(){const l0=L2[k],l={...l0,q:sh3(l0.q)};U.rec.pos={g:gi,k};saveU();
-cardX(`<small>البوابة ${gi+1} · الدرس ${k+1} من ${L2.length}</small><div class="bar" style="margin:6px 0 14px"><i style="width:${(k+1)/L2.length*100}%"></i></div><h2>${l.t}</h2>${l.b.map(p=>`<p>${fx(p)}</p>`).join("")}${l.h||""}<div class="tip">💡 <b>استراتيجية «${l.s[0]}»:</b><ol>${l.s[1].map(x=>`<li>${fx(x)}</li>`).join("")}</ol></div>${l.sm?`<div class="sum">📌 <b>الخلاصة:</b> ${fx(l.sm)}</div>`:""}<h3>أمثلة</h3>${l.x.map(e=>`<div class="ex"><span><b class="en">${e[0]}</b> — ${fx(e[1])}<br><span class="en" style="font-weight:400;font-size:14px">${e[2]}</span>${e[3]?`<br><small style="color:var(--mut)">${e[3]}</small>`:""}</span><span><button class="sp" data-s="${e[0]}">🔊</button> <button class="sp" data-s="${e[2]}">🔊 جملة</button></span></div>`).join("")}<div class="err">⚠️ <b>خطأ شائع:</b> ${fx(l.er)}</div><h3>تدريب سريع</h3><p>${fx(l.q[0])}</p><div id="qq">${l.q[1].map((o,j)=>`<button class="opt" data-j="${j}">${fx(o)}</button>`).join("")}</div><div class="nav"><button class="sec" id="pv">السابق</button><button class="sec" id="hm">البوابات</button><button class="main" id="nx">${k==L2.length-1?"الذهاب للمختبر":"التالي"}</button></div>`);
+cardX(`<small>البوابة ${gi+1} · الدرس ${k+1} من ${L2.length}</small><div class="bar" style="margin:6px 0 14px"><i style="width:${(k+1)/L2.length*100}%"></i></div><h2>${l.t}</h2>${l.b.map(p=>`<p>${fx(p)}</p>`).join("")}${l.h||""}<div class="tip">💡 <b>استراتيجية «${l.s[0]}»:</b><ol>${l.s[1].map(x=>`<li>${fx(x)}</li>`).join("")}</ol></div>${l.sm?`<div class="sum">📌 <b>الخلاصة:</b> ${fx(l.sm)}</div>`:""}<h3>أمثلة</h3>${l.x.map(e=>`<div class="ex"><span><b class="en">${e[0]}</b> — ${fx(e[1])}<br><span class="en" style="font-weight:400;font-size:14px">${e[2]}</span>${e[3]?`<br><small style="color:var(--mut)">${e[3]}</small>`:""}</span><span><button class="sp" data-s="${e[0]}">🔊</button> <button class="sp" data-s="${e[2]}">🔊 جملة</button></span></div>`).join("")}<div class="err">⚠️ <b>خطأ شائع:</b> ${fx(l.er)}</div><h3>تدريب سريع</h3><p>${fx(l.q[0])}</p><div id="qq">${l.q[1].map((o,j)=>`<button class="opt" data-j="${j}">${fx(o)}</button>`).join("")}</div>${k===L2.length-1?srcBoxHTML(gi):""}<div class="nav"><button class="sec" id="pv">السابق</button><button class="sec" id="hm">البوابات</button><button class="main" id="nx">${k==L2.length-1?"الذهاب للمختبر":"التالي"}</button></div>`);
 document.querySelectorAll(".sp").forEach(b=>b.onclick=()=>say(b.dataset.s));
 const AK=gi+"-"+k,A=U.rec.act=U.rec.act||{};if(A[AK]!==undefined)document.querySelectorAll("#qq .opt")[l.q[2]].classList.add("r");
 document.querySelectorAll("#qq .opt").forEach(b=>b.onclick=()=>{if(A[AK]!==undefined)return;const ok=+b.dataset.j===l.q[2];A[AK]=ok;saveU();if(ok)gemTick();b.classList.add(ok?"r":"w");sfx(ok);if(!ok)document.querySelectorAll("#qq .opt")[l.q[2]].classList.add("r")});
@@ -370,13 +371,14 @@ function gate2(){return gateGen(1,L2,ACT2,Q5,SPD2,ACC2)}
 const SUPH=["0b8a558717db85a54926afa92a7f84dd53668372ef16c1c64fd4d48b47c1f019","475bb0bec75282dfed82a148c3eda36cc2976ec3c563a98e11ca358abc8e7f1c"];
 const SUPS=[
 ["stats","📊","الإحصائيات","ملخص أعداد الطالبات والإنجاز والمعدلات ونسب الدخول."],
-["students","👩‍🎓","إدارة الطالبات","قائمة الطالبات المسجلات ومعدلاتهن وجواهرهن وسرعتهن."],
+["students","👩‍🎓","إدارة الطالبات","قائمة الطالبات المسجلات ومعدلاتهن وجواهرهن وسرعتهن مع إمكانية حذف الحساب."],
+["certs","🎓","الشهادات والتكريم","شهادات الطالبات المتممات مرتبة من الأعلى معدلاً لتسهيل التكريم."],
 ["classes","🏫","الصفوف والفصول","ترتيب الفصول ونسب المشاركة ومتوسط الدرجات."],
 ["results","📝","نتائج البوابات","النتيجة الرسمية الأولى لكل بوابة والفقرة والمعدل النهائي."],
 ["fast","⚡","قائمة الأسرع","أفضل أزمنة الإجابة الصحيحة للطالبات مع الدقة."],
 ["mod","🌟","المشاركات والصور","مشاركات الطالبات بالصور مع إمكانية الإضافة أو الحذف."],
 ["fb","💬","آراء الطالبات","التعليقات والآراء المسجلة في المنصة."],
-["content","📚","المحتوى والبنك","ملخص الدروس والأنشطة وبنك الأسئلة في المنصة."],
+["content","📚","المصادر والبنك","ملخص الدروس والأنشطة وبنك الأسئلة والمصادر والاقتباسات والفيديوهات في المنصة."],
 ["rep","🗂️","التصدير","تصدير بيانات الطالبات ودرجاتهن بصيغة CSV."]
 ];
 function allStudents(){return Object.entries(users()).filter(([,r])=>r&&r.name).map(([k,r])=>({key:k,rec:r}))}
@@ -394,12 +396,19 @@ function supEnter(){
   cardX(`<h2>🔐 بوابة المشرفة</h2><p>أدخلي كلمة السر للدخول.</p><input id="sp" type="password" autocomplete="off"><div id="se" style="color:var(--bad);font-weight:700"></div><button class="main" id="sg">دخول</button> <button class="sec" id="sb">رجوع</button>`);
   $("#sb").onclick=()=>U?home():welcome();
   $("#sg").onclick=async()=>{
-    const val=$("#sp").value.trim().toLowerCase().replace(/\s+/g," ");
-    if(!val)return $("#se").textContent="أدخلي كلمة السر.";
+    const raw=$("#sp").value.trim();
+    const val=raw.toLowerCase().replace(/\s+/g," ");
+    if(!raw)return $("#se").textContent="أدخلي كلمة السر.";
+    $("#sg").disabled=true;$("#se").textContent="جاري التحقق...";
     try{
-      if(SUPH.includes(await hash(val,"ep-sup")))supPanel("stats");
-      else $("#se").textContent="كلمة السر غير صحيحة.";
-    }catch(e){$("#se").textContent="تعذّر التحقق."}
+      if(SUPH.includes(await hash(val,"ep-sup"))){$("#sg").disabled=false;return supPanel("stats")}
+      if(GAS_URL){
+        const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"verify_sup",password:raw})});
+        const j=await res.json();
+        if(j&&j.ok){$("#sg").disabled=false;return supPanel("stats")}
+      }
+      $("#sg").disabled=false;$("#se").textContent="كلمة السر غير صحيحة.";
+    }catch(e){$("#sg").disabled=false;$("#se").textContent="كلمة السر غير صحيحة أو تعذر الاتصال."}
   };
 }
 function supPanel(k){
@@ -424,23 +433,30 @@ function supPanel(k){
   }else if(K==="students"){
     bodyHTML=sts.length?`<div class="tw"><table class="cmp"><tr><th>الطالبة</th><th>الصف والفصل</th><th>البوابات</th><th>المعدل</th><th>الجواهر</th><th>أفضل سرعة</th><th>إجراء</th></tr>${sts.map(x=>{
       const r=x.rec,sp=bestSpeedOf(r),dn=displayName(r.name,names);
-      return`<tr><td><b>${esc(dn)}</b></td><td>${esc(r.grade)} / ${esc(r.cls)}</td><td>${r.g.filter(v=>v!=null).length}/7</td><td><b>${avgOf(r)}%</b></td><td>${jewels(r)} 💎</td><td>${sp.best!=null?sp.best+" ث ("+sp.acc+"%)":"—"}</td><td><button class="sec" data-delst="${esc(x.key)}" style="padding:4px 10px;font-size:12px">حذف</button></td></tr>`;
+      return`<tr><td><b>${esc(dn)}</b></td><td>${esc(r.grade)} / ${esc(r.cls)}</td><td>${r.g.filter(v=>v!=null).length}/7</td><td><b>${avgOf(r)}%</b></td><td>${jewels(r)} 💎</td><td>${sp.best!=null?sp.best+" ث ("+sp.acc+"%)":"—"}</td><td><button class="sec" data-delst="${esc(x.key)}" style="padding:4px 10px;font-size:12px">حذف الحساب</button></td></tr>`;
     }).join("")}</table></div>`:`<div class="res">لا توجد طالبات مسجلات حتى الآن.</div>`;
+  }else if(K==="certs"){
+    const certified=sts.map(x=>{
+      const r=x.rec,sc=[...r.g,(r.para&&r.para.score!=null)?r.para.score:null];
+      const hasCert=!!r.cert||sc.every(v=>v!=null);
+      if(!hasCert)return null;
+      const certObj=r.cert||{avg:avgOf(r),scores:sc.map(v=>v??0),t:Date.now(),code:"EP-AUTO",tpl:0,name:r.name,grade:r.grade,cls:r.cls};
+      return{rec:r,cert:certObj};
+    }).filter(Boolean).sort((a,b)=>(b.cert.avg||0)-(a.cert.avg||0));
+    bodyHTML=certified.length?certified.map((item,idx)=>`<div class="card" style="margin-bottom:18px;border-top:6px solid var(--go)">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+        <b>${idx===0?"🥇 المركز الأول — ":idx===1?"🥈 المركز الثاني — ":idx===2?"🥉 المركز الثالث — ":"🏅 "} ${esc(item.rec.name)}</b>
+        <span>المعدل النهائي: <b>${item.cert.avg}%</b> · ${esc(item.rec.grade)} / ${esc(item.rec.cls)}</span>
+      </div>
+      ${certHTML(item.cert,item.cert.tpl||0)}
+    </div>`).join(""):`<div class="res">لا توجد شهادات صادرة بعد. ستظهر شهادات الطالبات هنا فور إتمامهن البوابات السبع والفقرة مرتبة من الأعلى معدلاً.</div>`;
   }else if(K==="classes"){
-    const map={};
-    sts.forEach(x=>{
-      const r=x.rec,ck=r.grade+" / "+r.cls;
-      if(!map[ck])map[ck]={c:ck,n:0,act:0,sum:0,scored:0};
-      map[ck].n++;
-      if(r.g.some(v=>v!=null)||Object.keys(r.act||{}).length>0)map[ck].act++;
-      const a=avgOf(r);if(a>0){map[ck].sum+=a;map[ck].scored++}
-    });
-    const rows=Object.values(map).map(c=>({...c,pct:c.n?Math.round(c.act/c.n*100):0,avg:c.scored?Math.round(c.sum/c.scored):0})).sort((a,b)=>b.avg-a.avg||b.pct-a.pct);
-    bodyHTML=rows.length?`<div class="tw"><table class="cmp"><tr><th>الصف / الفصل</th><th>المسجلات</th><th>نسبة التفاعل</th><th>متوسط المعدل</th></tr>${rows.map(c=>`<tr><td><b>${esc(c.c)}</b></td><td>${c.n}</td><td>${c.pct}%</td><td><b>${c.avg}%</b></td></tr>`).join("")}</table></div>`:`<div class="res">لا توجد بيانات فصول بعد.</div>`;
+    const B=liveBoards();
+    bodyHTML=rowsHTML(B.cls,x=>x.v+" نقطة");
   }else if(K==="results"){
     bodyHTML=sts.length?`<div class="tw"><table class="cmp"><tr><th>الطالبة</th><th>الفصل</th><th>ب1</th><th>ب2</th><th>ب3</th><th>ب4</th><th>ب5</th><th>ب6</th><th>ب7</th><th>الفقرة</th><th>المعدل</th></tr>${sts.map(x=>{
       const r=x.rec,dn=displayName(r.name,names);
-      return`<tr><td><b>${esc(dn)}</b></td><td>${esc(r.grade)}/${esc(r.cls)}</td>${r.g.map(v=>`<td>${v!=null?v+"%":"—"}</td>`).join("")}<td>${r.para?r.para.score+"%":"—"}</td><td><b>${avgOf(r)}%</b></td></tr>`;
+      return`<tr><td><b>${esc(dn)}</b></td><td>${esc(r.cls)}</td>${r.g.map(v=>`<td>${v!=null?v+"%":"—"}</td>`).join("")}<td>${r.para?r.para.score+"%":"—"}</td><td><b>${avgOf(r)}%</b></td></tr>`;
     }).join("")}</table></div>`:`<div class="res">لا توجد نتائج مسجلة بعد.</div>`;
   }else if(K==="fast"){
     const fl=sts.map(x=>{const sp=bestSpeedOf(x.rec);return{n:displayName(x.rec.name,names),c:x.rec.grade+" / "+x.rec.cls,sec:sp.best,acc:sp.acc}}).filter(x=>x.sec!=null).sort((a,b)=>a.sec-b.sec||b.acc-a.acc);
@@ -452,7 +468,7 @@ function supPanel(k){
     const cms=cmAll().slice().reverse();
     bodyHTML=cms.length?cms.map(c=>`<div class="cmt"><div><b>${esc(c.dn)}</b> <small>${esc(c.cls)}</small></div><p>${esc(c.text)}</p><button class="sec" data-delcm="${esc(c.id)}" style="padding:4px 10px;font-size:12px">حذف</button></div>`).join(""):`<div class="res">لا توجد آراء مرسلة بعد.</div>`;
   }else if(K==="content"){
-    bodyHTML=`<div class="tip"><b>محتوى المنصة الجاهز:</b><ul><li>7 بوابات تعليمية متكاملة بالدروس والأمثلة والتدريبات</li><li>مختبر صوتي تفاعلي بـ 26 حرفًا ونطق صوتي</li><li>بنك أسئلة متدرج + تحدي سرعة 20 ثانية + تقييم آلي للفقرة + شهادات إتمام</li></ul></div>`;
+    bodyHTML=`<div class="tip"><b>محتوى المنصة الجاهز:</b><ul><li>7 بوابات تعليمية متكاملة بالدروس والأمثلة والتدريبات</li><li>مختبر صوتي تفاعلي بـ 26 حرفًا ونطق صوتي</li><li>بنك أسئلة متدرج + تحدي سرعة 20 ثانية + تقييم آلي للفقرة + شهادات إتمام</li></ul></div><h4>📚 المصادر والاقتباسات ومقاطع اليوتيوب في البوابات السبع</h4>${allSourcesHTML()}`;
   }else if(K==="rep"){
     bodyHTML=`<div class="tip"><p>اضغطي لتنزيل ملف CSV شامل بأسماء الطالبات، الفصول، نتائج البوابات السبع، درجة الفقرة، المعدل النهائي، الجواهر، وأسرع زمن.</p><button class="main" id="expcsv">📥 تحميل التقرير (CSV)</button></div>`;
   }
@@ -599,8 +615,8 @@ function celebrate(){const r=U.rec,c=r.cert;setTheme(-1);sfx("win");const sc=c.s
 cardX(`<div class="hero card" style="margin:0 0 14px"><small>أساسيات اللغة الإنجليزية</small><h2 style="margin:6px 0">🎉 مبارك يا ${r.name.split(" ")[0]}! أتممتِ الرحلة</h2><p>${r.name}</p><h1 style="font-size:64px;margin:6px 0">${c.avg}%</h1><p>معدلكِ النهائي. كل خطوة صنعتِ بها إنجازكِ ✨</p></div><div class="tw"><table class="cmp"><tr>${nm.map(x=>`<th>${x}</th>`).join("")}</tr><tr>${sc.map(x=>`<td>${x}%</td>`).join("")}</tr></table></div><p class="note">المعدل = مجموع النتائج الرسمية الثماني ÷ 8، وتُستخدم أول نتيجة رسمية لكل بوابة.</p><div style="display:grid;gap:8px"><button class="main" id="vc">عرض شهادتي</button><button class="sec" id="gp">الانتقال إلى المراكز والمشاركات</button><button class="sec" id="rv">مراجعة دروس البوابة السابعة</button><button class="sec" id="hm3">الرئيسية</button></div>`);
 $("#vc").onclick=()=>certPage();$("#gp").onclick=()=>p8();$("#hm3").onclick=()=>home();$("#rv").onclick=()=>gateGen(6,L7G,ACT7,Q10,SPD7,ACC7,[[1,3],[2,3],[3,1],[4,1]])}
 function paraScreen(){const r=U.rec;let tp=0;setTheme(6);
-const draw=()=>{const done=!!r.para;cardX(`<small>البوابة 7 · اكتبي فقرتك بنفسك</small><h2>✍️ اكتبي فقرتك بنفسك</h2>${done?`<div class="tip">اعتمدتِ فقرتكِ. درجتها الرسمية <b>${r.para.score}%</b>.</div><div class="tip" dir="ltr" style="text-align:left">${r.para.text.replace(/</g,"&lt;")}</div>`:`<p>اختاري موضوعًا:</p><div style="display:flex;flex-wrap:wrap;gap:8px;direction:ltr">${TOPICS.map((t,i)=>`<button class="sec ${i===tp?"on":""}" data-p="${i}">${t[0]}</button>`).join("")}</div><div class="tip"><b>قبل الكتابة:</b><ol><li>ابدئي بجملة رئيسية واضحة.</li><li>أضيفي ما تستطيعين من جمل لتوضحي الفكرة، فالفقرة القصيرة مقبولة.</li><li>استخدمي أدوات الربط.</li><li>اختمي بجملة مناسبة.</li><li>راجعي الترقيم والحروف الكبيرة.</li></ol></div><textarea id="pt" dir="ltr" rows="9" placeholder="Write your paragraph here..." style="width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--lav);font:500 16px Poppins,Tajawal"></textarea><small id="wc">0 كلمة</small><div id="fb"></div><div style="margin-top:10px"><button class="main" id="ev">قيّمي فقرتي</button> <button class="sec" id="sv" disabled>اعتمدي فقرتي نهائيًا</button></div><p class="note">تستطيعين التعديل وإعادة التقييم قبل الاعتماد، وبعد الاعتماد تُثبت الدرجة وتُصدر شهادتكِ تلقائيًا.</p>`}<div style="margin-top:12px"><button class="sec" id="hm3">الرئيسية</button></div>`);
-$("#hm3").onclick=()=>home();if(done)return;
+const draw=()=>{const done=!!r.para;cardX(`<small>البوابة 7 · اكتبي فقرتك بنفسك</small><h2>✍️ اكتبي فقرتك بنفسك</h2>${done?`<div class="tip">اعتمدتِ فقرتكِ. درجتها الرسمية <b>${r.para.score}%</b>.</div><div class="tip" dir="ltr" style="text-align:left">${r.para.text.replace(/</g,"&lt;")}</div>`:`<p>اختاري موضوعًا:</p><div style="display:flex;flex-wrap:wrap;gap:8px;direction:ltr">${TOPICS.map((t,i)=>`<button class="sec ${i===tp?"on":""}" data-p="${i}">${t[0]}</button>`).join("")}</div><div class="tip"><b>قبل الكتابة:</b><ol><li>ابدئي بجملة رئيسية واضحة.</li><li>أضيفي ما تستطيعين من جمل لتوضحي الفكرة، فالفقرة القصيرة مقبولة.</li><li>استخدمي أدوات الربط.</li><li>اختمي بجملة مناسبة.</li><li>راجعي الترقيم والحروف الكبيرة.</li></ol></div><textarea id="pt" dir="ltr" rows="9" placeholder="Write your paragraph here..." style="width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--lav);font:500 16px Poppins,Tajawal"></textarea><small id="wc">0 كلمة</small><div id="fb"></div><div style="margin-top:10px"><button class="main" id="ev">قيّمي فقرتي</button> <button class="sec" id="sv" disabled>اعتمدي فقرتي نهائيًا</button></div><p class="note">تستطيعين التعديل وإعادة التقييم قبل الاعتماد، وبعد الاعتماد تُثبت الدرجة وتُصدر شهادتكِ تلقائيًا.</p>`}<div style="margin-top:12px">${done?`<button class="main" id="gocert">🎓 عرض شهادتي</button> `:""}<button class="sec" id="hm3">الرئيسية</button></div>`);
+$("#hm3").onclick=()=>home();if($("#gocert"))$("#gocert").onclick=()=>certPage();if(done)return;
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{tp=+b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#sv").disabled=true});
 let last=null;$("#pt").oninput=()=>{const n=($("#pt").value.match(/[A-Za-z']+/g)||[]).length;$("#wc").textContent=n+" كلمة";$("#sv").disabled=true};
 $("#ev").onclick=()=>{const v=$("#pt").value,e=evalPara(v,TOPICS[tp][1]);last=e;if(!e.ok){$("#fb").innerHTML=`<div class="err">${e.reason}</div>`;$("#sv").disabled=true;return}sfx(true);$("#sv").disabled=false;$("#fb").innerHTML=`<div class="tip"><b>درجتكِ المبدئية: ${e.total}%</b><br>الفكرة ${e.crit[0]}/25 · الترابط ${e.crit[1]}/25 · المفردات والقواعد ${e.crit[2]}/25 · الترقيم ${e.crit[3]}/25</div><div class="tip">✅ ${e.strengths.join("<br>✅ ")}</div>${e.tips.length?`<div class="tip">💡 ${e.tips.join("<br>💡 ")}</div>`:""}`};
@@ -821,6 +837,20 @@ const KB=[[["e السحرية","السحرية","magic","silent e","kite","cape"
 [["المراكز","الجواهر","قائمة الأسرع","تحديث الترتيب","جواهر"],"تُجمع الجواهر من الإجابات الصحيحة في التدريبات والمختبرات، والأسئلة الرسمية، وإكمال كل بوابة (+5)، واعتماد الفقرة (+10)، وإصدار الشهادة (+20). ويمكنكِ متابعة ترتيب الجواهر والأسرع والفصول مباشرة من قسم المراكز."],
 [["موسيقى","صوت","كتم","مستوى الصوت"],"من زر 🎵 الصوت في الشريط العلوي تختارين نمط الموسيقى الخلفية أو توقفينها، وتتحكمين بمستوى الصوت أو تكتمين الصوت بالكامل. ولا تعمل الموسيقى تلقائيًا عند فتح المنصة."]];
 const NO="لم أجد هذا السؤال في دروس المنصة. جرّبي أن تسألي بكلمة من عنوان الدرس أو اختاري من الأزرار بالأعلى.";
+const TH=[["#7e4fd0","#efe9fb","#d9ccf5","#3b1d70"],["#e8896f","#fff2ed","#fad5c8","#8f3820"],["#d9a73c","#fff8e6","#f7e2a6","#7a5408"],["#d9768f","#fff0f4","#f7ccd8","#82243e"],["#4f72d6","#eef2ff","#ced9fa","#223a85"],["#9a59c4","#f6edfc","#e2c9f5","#552378"],["#d68e32","#fff5e6","#f7dcad","#78470a"],["#2a9bb0","#eaf8fb","#c6ebf2","#145a68"]];
+function setTheme(i){
+  CURG=(i>=0&&i<7)?i:-1;
+  document.body.classList.toggle("in-gate",i>=0&&i<8);
+  if(i>=0&&i<8){
+    const t=TH[i];
+    document.body.style.setProperty("--ga",t[0]);
+    document.body.style.setProperty("--gl",t[1]);
+    document.body.style.setProperty("--gm",t[2]);
+    document.body.style.setProperty("--gd",t[3]);
+  }else{
+    ["--ga","--gl","--gm","--gd"].forEach(p=>document.body.style.removeProperty(p));
+  }
+}
 $("#lb").onclick=()=>lingoOpen();$("#cx").onclick=()=>$("#chat").classList.remove("show");
 $("#cs").onclick=()=>{const q=$("#ci").value.trim();if(!q)return;$("#ci").value="";addm(q,1);addm(answer(q))};
 $("#ci").onkeydown=e=>{if(e.key==="Enter")$("#cs").click()};

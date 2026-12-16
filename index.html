@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>English Path | أساسيات اللغة الإنجليزية</title>
-<meta name="claude:search" content="منصة تعليمية عربية لتأسيس اللغة الإنجليزية لطالبات المتوسط. تسجيل طالبة، سبع بوابات دراسية متسلسلة، دروس وأصوات واختبارات، ومساعد تعليمي اسمه لينجو. بتصميم لافندر وبنفسجي وذهبي.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Poppins:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -123,7 +122,7 @@ mark.p-top,mark.p-sup,mark.p-end{border-radius:6px;padding:0 4px}.p-top{backgrou
 .pod{display:flex;gap:8px;align-items:flex-end;margin:10px 0 14px}.pd{flex:1;border-radius:16px;text-align:center;padding:12px 4px;color:#fff;display:flex;flex-direction:column;gap:4px;font-size:13px}.pd span{font:800 20px Poppins}
 .pd.p0{background:linear-gradient(160deg,#f0d56e,#c9a24a);padding-bottom:26px}.pd.p1{background:linear-gradient(160deg,#c3cad6,#8e98a8);padding-bottom:14px}.pd.p2{background:linear-gradient(160deg,#e6b088,#b0703c)}
 .gc{display:grid;gap:10px}@media(min-width:560px){.gc{grid-template-columns:1fr 1fr}}.gc div{background:#fff;border-radius:16px;padding:14px;border-top:6px solid var(--rc);display:flex;flex-direction:column;gap:4px}.gc span{color:#4a4162}
-.cmbox textarea{width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--lav);font:500 15px Tajawal;margin-bottom:6px}
+.cmbox textarea,.ptbox textarea{width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--lav);font:500 15px Tajawal;margin-bottom:6px}
 .cmt{background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;border-inline-start:6px solid #d9768f}.cmt p{margin:4px 0 8px;overflow-wrap:anywhere}.lk{border:1px solid #d9768f;background:transparent;border-radius:99px;padding:4px 12px;cursor:pointer;font:700 14px Tajawal;color:#a8435f}.lk:disabled{background:#ffe3ec}
 .gem{display:inline-flex;align-items:center;background:rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font:800 14px Tajawal;color:#fff;margin-inline-start:8px;transition:transform .2s}.gem.pop{transform:scale(1.3)}
 .gpop{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:90;background:linear-gradient(135deg,#f6dc7a,#f0a07f);color:#3a2300;font:800 20px Tajawal;padding:8px 20px;border-radius:99px;animation:gp 1.4s ease-out forwards;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.2)}
@@ -132,7 +131,9 @@ mark.p-top,mark.p-sup,mark.p-end{border-radius:6px;padding:0 4px}.p-top{backgrou
 .chat .m{background:#fff;border:1.5px solid #bfe9de;box-shadow:0 3px 10px rgba(63,182,168,.15)}.chat .m.u{background:linear-gradient(135deg,#8e63d8,#c58fe0);border:0;color:#fff}
 .chat .chips{padding:8px 12px}.chat .chips button:nth-child(4n+1){border-color:#3fb6a8;color:#1d7d72;background:#e3f8f3}.chat .chips button:nth-child(4n+2){border-color:#e8896f;color:#a84a31;background:#fff0ea}.chat .chips button:nth-child(4n+3){border-color:#8e63d8;color:#5b2d9e;background:#f1eaff}.chat .chips button:nth-child(4n){border-color:#4f72d6;color:#1f3a82;background:#e8eeff}
 .chat .row{background:rgba(255,255,255,.7)}.chat .row input{background:#fff;color:#26203a}
-.pcard{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:18px;overflow:hidden;margin:10px 0;box-shadow:0 3px 12px rgba(0,0,0,.08);border-top:5px solid #4f72d6}.pcard img{width:100%;max-height:220px;object-fit:cover}.pcard>div{padding:10px 14px}
+.pcard{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:18px;overflow:hidden;margin:10px 0;box-shadow:0 3px 12px rgba(0,0,0,.08);border-top:5px solid #4f72d6}.pcard img{width:100%;max-height:260px;object-fit:cover}.pcard>div{padding:10px 14px}
+.alertbox{position:fixed;inset:0;z-index:85;background:rgba(30,10,60,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.alertbox .card{max-width:380px;width:100%;margin:0;text-align:center}
 </style></head><body>
 <div class="top"><b>English Path</b><span class="gem" id="gc" style="display:none"></span><button class="pill" id="snd">🎵 الصوت</button><button class="pill" id="sup">🔐 بوابة المشرفة</button></div>
 <div class="wrap" id="app"></div>
@@ -141,7 +142,34 @@ mark.p-top,mark.p-sup,mark.p-end{border-radius:6px;padding:0 4px}.p-top{backgrou
 <div class="msgs" id="msgs"></div><div class="chips" id="chips"></div>
 <div class="row"><input id="ci" placeholder="اكتبي سؤالك…"><button class="main" id="cs">إرسال</button></div></div>
 <script>
-const TEACH="المعلمة الداعمة أ. عزيزة العنزي",ME="الطالبة سارة محمد";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbywO0zKCltj4jttVWrtNO9zPVs6xUoYwhlMg-PW1Y6L2jmPO0_zwl8hytWY4aPKpyeh6w/exec";
+let SYNCT=null;
+function bgSync(kind,key,data){
+  if(!GAS_URL)return;
+  try{
+    fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"sync",kind,key,t:Date.now(),data})}).catch(()=>{});
+  }catch(e){}
+}
+function bgSyncSoon(){
+  if(!GAS_URL||!U)return;
+  clearTimeout(SYNCT);
+  SYNCT=setTimeout(()=>{
+    try{
+      const r=Object.assign({},U.rec);
+      delete r.chat;delete r.salt;delete r.h;
+      r.jewels=jewels(U.rec);
+      r.avg=avgOf(U.rec);
+      bgSync("student",U.key,r);
+    }catch(e){}
+  },1500);
+}
+function popMsg(msg){
+  const old=document.querySelector("#abx");if(old)old.remove();
+  document.body.insertAdjacentHTML("beforeend",`<div id="abx" class="alertbox"><div class="card"><p style="font-weight:700">${esc(msg)}</p><button class="main" id="abok">حسنًا</button></div></div>`);
+  $("#abok").onclick=()=>$("#abx").remove();
+}
+
+const TEACH="المعلمة الداعمة أ. عزيزة العنزي";
 const GATES=[
 {n:"مختبر الحروف والأصوات",e:"Alphabet & Phonics",i:"🔤",c:"#a98be8"},
 {n:"عالم المفردات",e:"Vocabulary",i:"📚",c:"#f1a58f"},
@@ -171,19 +199,21 @@ const QB=[
 const TH=[["#7e4fd0","#f3eefd","#e5dbfa","#3b1d70"],["#2a9bb0","#eaf7f9","#cdeaf0","#12535f"],["#d9768f","#fdf0f3","#f8d9e1","#7a2a40"],["#4f72d6","#eef3fe","#d6e1fb","#1f3a82"],["#4fae8c","#edf8f4","#d0ede3","#1d5c47"],["#4a54a8","#eff0fa","#d6d9f1","#232a6b"],["#b99a63","#faf5ec","#eee1c8","#5e4721"],["#e8896f","#fff3ee","#fbd9cc","#7a3322"]];
 function setTheme(i){CURG=(i>=0&&i<7)?i:-1;const b=document.body,t=TH[i];b.classList.toggle("in-gate",!!t);if(t)["--ga","--gl","--gm","--gd"].forEach((v,j)=>b.style.setProperty(v,t[j]))}
 const toTop=()=>{requestAnimationFrame(()=>window.scrollTo({top:0}));try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}injectNav()};
-const RES=[];
 const $=s=>document.querySelector(s);
 let U=null,S={sound:true,vol:.6,rate:.85};
 const db={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 async function hash(p,salt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 
-const AUD={};let curU;function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang)),bad=/fred|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|trinoids|whisper|zarvox/i;for(const p of[/premium|enhanced/i,/samantha|ava|allison|nicky|siri/i]){const f=v.find(x=>p.test(x.name)&&!bad.test(x.name));if(f)return f}return v.find(x=>!bad.test(x.name))||v[0]}
-function say(t,r){if(!S.sound)return;if(AUD[t]){try{const a=new Audio(AUD[t]);a.volume=S.vol;a.play()}catch(e){}return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const v=pickVoice();if(v)u.voice=v;u.rate=r||S.rate;u.pitch=1;u.volume=S.vol;curU=u;setTimeout(()=>speechSynthesis.speak(u),80)}
+const AUD={};let curU;
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}
+function pickVoice(){const v=speechSynthesis.getVoices().filter(x=>/^en[-_]US/i.test(x.lang)),bad=/fred|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|trinoids|whisper|zarvox/i;for(const p of[/premium|enhanced/i,/samantha|ava|allison|nicky|siri/i]){const f=v.find(x=>p.test(x.name)&&!bad.test(x.name));if(f)return f}return v.find(x=>!bad.test(x.name))||v[0]||speechSynthesis.getVoices().find(x=>/^en/i.test(x.lang))}
+function say(t,r){if(!S.sound)return;try{ens()}catch(e){}if(AUD[t]){try{const a=new Audio(AUD[t]);a.volume=S.vol;a.play()}catch(e){}return}if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";const v=pickVoice();if(v)u.voice=v;u.rate=r||S.rate;u.pitch=1;u.volume=S.vol;curU=u;setTimeout(()=>speechSynthesis.speak(u),60)}catch(e){}}
 const norm=n=>n.trim().replace(/\s+/g," ");
 const users=()=>db.get("ep_users",{});
-function saveU(){const u=users();u[U.key]=U.rec;db.set("ep_users",u)}
+function saveU(){const u=users();U.rec.lastSeen=Date.now();u[U.key]=U.rec;db.set("ep_users",u);bgSyncSoon()}
 function done(){return U.rec.g.filter(x=>x!=null).length}
-function avg(){const a=U.rec.g.filter(x=>x!=null);return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):0}
+function avgOf(r){const a=(r.g||[]).filter(x=>x!=null);if(r.para&&r.para.score!=null)a.push(r.para.score);return a.length?Math.round(a.reduce((s,x)=>s+x,0)/a.length):0}
+function avg(){return avgOf(U.rec)}
 function open(i){return i===0||U.rec.g[i-1]!=null}
 function welcome(){setTheme(-1);applyPrefs();window.SUPOK=false;updGems();$("#app").innerHTML=`<div class="card hero"><small>المتوسطة الأولى والثانية بالخبر</small><h1>English Path</h1><b>أساسيات اللغة الإنجليزية</b><p>رحلة من سبع بوابات تأخذكِ من الحروف والأصوات حتى كتابة فقرتك الأولى، وتنتهي بشهادة إتمام.</p><p>🤖 أنا لينجو، رفيقتكِ في الرحلة. جاهزة؟</p><button class="main" id="go">ابدئي الرحلة ✨</button></div>
 <div class="card"><div class="tabs"><button class="sec on" id="t1">تسجيل جديد</button><button class="sec" id="t2">لدي حساب</button></div><div id="fm"></div></div>`+foot();
@@ -194,20 +224,21 @@ $("#ok").onclick=async()=>{const n=norm($("#nm").value),p=$("#pw").value,E=t=>$(
 if(n.split(" ").length<3)return E("اكتبي الاسم الثلاثي.");if(!/^\d{5}$/.test(p))return E("كلمة المرور خمسة أرقام بالضبط.");
 const us=users(),key=n.toLowerCase();
 if(m==1){if(us[key])return E("هذا الاسم مسجّل مسبقًا. استخدمي «لدي حساب» أو راجعي المشرفة.");
-const salt=crypto.randomUUID();us[key]={name:n,grade:$("#gr").value,cls:$("#cl").value,salt,h:await hash(p,salt),g:Array(7).fill(null),created:Date.now()};db.set("ep_users",us)}
-else{const r=us[key];if(!r||r.h!==await hash(p,r.salt))return E("الاسم أو كلمة المرور غير صحيحة.")}
-U={key,rec:users()[key]};chatReset();window.GJ=jewels(U.rec);home(m==1)}};
+const salt=crypto.randomUUID();us[key]={name:n,grade:$("#gr").value,cls:$("#cl").value,salt,h:await hash(p,salt),g:Array(7).fill(null),created:Date.now(),lastSeen:Date.now()};db.set("ep_users",us)}
+else{const r=us[key];if(!r||r.h!==await hash(p,r.salt))return E("الاسم أو كلمة المرور غير صحيحة.");if(r.suspended)return E("هذا الحساب موقوف مؤقتًا من المشرفة.")}
+U={key,rec:users()[key]};saveU();chatReset();window.GJ=jewels(U.rec);home(m==1)}};
 F(1);$("#t1").onclick=()=>F(1);$("#t2").onclick=()=>F(2)}
-function foot(){return`<div class="foot"><b>المتوسطة الأولى والثانية بالخبر</b><br>ضمن مبادرة «مانحة خبرة»<br>إشراف ${TEACH}<br>إعداد وتصميم المبادرة: ${ME}</div>`}
+function foot(){return`<div class="foot"><b>المتوسطة الأولى والثانية بالخبر</b><br>ضمن مبادرة «مانحة خبرة»<br>إشراف ${TEACH}</div>`}
 function home(first){setTheme(-1);updGems();if(window.PAU!==U.key){window.PAU=U.key;applyPrefs()}const r=U.rec,d=done(),next=r.g.findIndex(x=>x==null)<0?6:r.g.findIndex(x=>x==null);
+const stCount=Object.values(users()).filter(x=>x&&x.name).length;
 $("#app").innerHTML=`<div class="card hero"><small>${first?"أهلًا بكِ في الرحلة":"أهلًا بعودتكِ"}</small><h2 style="margin:4px">مرحبًا ${r.name.split(" ")[0]} 🌸</h2><small>${r.grade} · الفصل ${r.cls}</small>
 <div class="bar" style="margin:14px 0"><i style="width:${d/7*100}%"></i></div><div>البوابات المكتملة: ${d} من 7 · المعدل الحالي: ${avg()}% · 💎 ${jewels(r)}</div><br>${!r.cert?`<button class="main" id="cont">متابعة التعلّم ←</button>`:""} <button class="pill" id="out" style="background:rgba(255,255,255,.25)">خروج</button></div>
 <div class="marq"><span>🌟 رحلتك نحو التميز تبدأ بخطوة! تكريم لأعلى المعدلات، ومكافأة للفصل الأكثر مشاركة وتفاعلًا 🌟</span></div>
-${certCard()}<div class="grid">${GATES.map((g,i)=>`<div class="gate ${open(i)?"":"lock"}" style="--c:${TH[i][0]}" data-i="${i}"><div class="ic">${g.i}</div><h3>البوابة ${i+1}: ${g.n}</h3><small>${g.e}</small><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">${r.g[i]!=null?"✅ مكتملة · "+r.g[i]+"%":open(i)?(i<7?"مفتوحة · محتوى كامل":"مفتوحة · قيد الإنشاء"):"🔒 تُفتح بعد إتمام السابقة"}</p></div>`).join("")}
-<div class="gate" style="--c:#e8896f" data-i="8"><div class="ic">💎</div><h3>المراكز والجواهر</h3><small>Gems & Achievements</small><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">تحتاج ربط الخادم</p></div></div>`+foot();
+${certCard()}<div class="grid">${GATES.map((g,i)=>`<div class="gate ${open(i)?"":"lock"}" style="--c:${TH[i][0]}" data-i="${i}"><div class="ic">${g.i}</div><h3>البوابة ${i+1}: ${g.n}</h3><small>${g.e}</small><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">${r.g[i]!=null?"✅ مكتملة · "+r.g[i]+"%":open(i)?"مفتوحة · محتوى كامل":"🔒 تُفتح بعد إتمام السابقة"}</p></div>`).join("")}
+<div class="gate" style="--c:#e8896f" data-i="8"><div class="ic">💎</div><h3>المراكز والجواهر والمشاركات</h3><small>Gems, Rankings & Gallery</small><p style="margin:6px 0 0;font-size:14px;color:var(--mut)">الترتيب المباشر (${stCount} مشاركة) · معرض الصور</p></div></div>`+foot();
 toTop();$("#out").onclick=()=>{chatReset();stopMusic();window.SUPOK=false;U=null;window.GJ=0;welcome()};if($("#cc"))$("#cc").onclick=()=>certPage();if($("#cont"))$("#cont").onclick=()=>gate(next);
-document.querySelectorAll(".gate").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;i==8?p8():open(i)?gate(i):alert("أكملي اختبار البوابة السابقة أولًا.")})}
-function gate(i){setTheme(i);toTop();sfx("gate");if(i===1)return gate2();if(i===2)return gate3();if(i===3)return gate4();if(i===4)return gate5();if(i===5)return gate6();if(i===6)return gate7();if(i>0){$("#app").innerHTML=`<div class="card" style="border-top:7px solid ${GATES[i].c}"><div class="ic" style="background:${GATES[i].c}">${GATES[i].i}</div><h2>البوابة ${i+1}: ${GATES[i].n}</h2><p>سيُبنى محتواها الكامل في المرحلة القادمة بنفس قالب البوابة الأولى، وتشمل: <b>${SOON[i-1]}</b>.</p><div class="note">لم أضع فيها دروسًا تجريبية وهمية. تُفتح البوابات بالتسلسل بعد اجتياز السابقة.</div><br><button class="sec" onclick="home()">رجوع</button></div>`+foot();return}
+document.querySelectorAll(".gate").forEach(e=>e.onclick=()=>{const i=+e.dataset.i;i==8?p8():open(i)?gate(i):popMsg("أكملي اختبار البوابة السابقة أولًا.")})}
+function gate(i){setTheme(i);toTop();sfx("gate");if(i===1)return gate2();if(i===2)return gate3();if(i===3)return gate4();if(i===4)return gate5();if(i===5)return gate6();if(i===6)return gate7();
 let k=(U.rec.pos&&U.rec.pos.g===0&&U.rec.pos.k)||0;
 function lesson(){const l0=L1[k],l={...l0,q:sh3(l0.q)};U.rec.pos={g:0,k};saveU();$("#app").innerHTML=`<div class="card" style="border-top:7px solid ${GATES[0].c}"><small>البوابة 1 · الدرس ${k+1} من ${L1.length}</small><div class="bar" style="margin:6px 0 14px"><i style="width:${(k+1)/L1.length*100}%"></i></div>
 <h2>${l.t}</h2><p>${fx(l.b)}</p><div class="tip">💡 <b>الاستراتيجية:</b> ${fx(l.s)}</div>${l.sm?`<div class="sum">📌 <b>الخلاصة:</b> ${fx(l.sm)}</div>`:""}<h3>أمثلة</h3>${l.x.map(e=>`<div class="ex"><span><span class="en">${e[0]}</span> — ${fx(e[1])}</span><span>${(e[2]||[e[0]]).map(w=>`<button class="sp" data-s="${w}">🔊 ${e[2]?w:""}</button>`).join(" ")}</span></div>`).join("")}
@@ -217,29 +248,15 @@ toTop();document.querySelectorAll(".sp").forEach(b=>b.onclick=()=>say(b.dataset.
 const AK="0-"+k,A=U.rec.act=U.rec.act||{};if(A[AK]!==undefined)document.querySelectorAll("#qq .opt")[l.q[2]].classList.add("r");
 document.querySelectorAll("#qq .opt").forEach(b=>b.onclick=()=>{if(A[AK]!==undefined)return;const ok=+b.dataset.j===l.q[2];A[AK]=ok;saveU();if(ok)gemTick();b.classList.add(ok?"r":"w");sfx(ok);if(!ok)document.querySelectorAll("#qq .opt")[l.q[2]].classList.add("r")});
 $("#hm").onclick=()=>home();$("#pv").onclick=()=>k?(k--,lesson()):home();$("#nx").onclick=()=>k<L1.length-1?(k++,lesson()):labp()}
-function labp(){const A="abcdefghijklmnopqrstuvwxyz".split("");
-$("#app").innerHTML=`<div class="card"><h2>🎧 مختبر الأصوات</h2><p>اضغطي الحرف لتسمعي <b>اسمه</b>، أو الكلمة لتسمعي نطقها. اختاري السرعة:</p>
+function labp(){$("#app").innerHTML=`<div class="card"><h2>🎧 مختبر الأصوات</h2><p>اضغطي الحرف لتسمعي <b>اسمه</b>، أو الكلمة لتسمعي نطقها. اختاري السرعة:</p>
 <div style="display:flex;gap:8px;margin-bottom:12px"><button class="sec" data-r=".5">بطيء</button><button class="sec on" data-r=".9">عادي</button><button class="sec" data-r="1.3">سريع</button></div>
 <div class="tg">${LT.map(t=>`<div class="tile"><button data-s="${t[1]}"><span class="t1">${t[0].toUpperCase()} ${t[0]}</span><small>🔊 اسم الحرف: ${t[2]}</small><small>الصوت الأساسي: ${t[3]}</small></button><button class="w" data-s="${t[4]}"><span>${hl(t[4],t[0])}</span><small>${t[5]} 🔊</small></button></div>`).join("")}</div><p class="note">اضغطي أعلى المربع لسماع اسم الحرف، وأسفله لسماع الكلمة كاملة. الحروف a e i o u لها أصوات أخرى طويلة نراها في دروس e السحرية.</p><h3>كلمات</h3><div style="display:flex;flex-wrap:wrap;gap:8px;direction:ltr">${["ship","chair","think","phone","cake","kite","hope","banana","knife"].map(w=>`<button class="sec en" data-s="${w}">${w}</button>`).join("")}</div>
-${RES.some(x=>x.gate===0)?`<h3>📺 المصادر والفيديوهات التعليمية</h3>${resHTML(0)}`:""}
 <div class="nav"><button class="sec" id="pv">رجوع للدروس</button><button class="main" id="qz">ابدئي الاختبار</button></div></div>`+foot();
 toTop();document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>say(b.dataset.s));
 document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.rate=+b.dataset.r;document.querySelectorAll("[data-r]").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
 $("#pv").onclick=()=>{k=L1.length-1;lesson()};$("#qz").onclick=quiz}
-function quiz(){const Q=[...QB].sort(()=>Math.random()-.5);let n=0,c=0;
-function show(){const q=Q[n];$("#app").innerHTML=`<div class="card"><small>السؤال ${n+1} من ${Q.length}</small><div class="bar" style="margin:6px 0 14px"><i style="width:${n/Q.length*100}%"></i></div><h3>${q[0]}</h3><div id="o">${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${fx(o)}</button>`).join("")}</div><div id="fb"></div></div>`+foot();
-toTop();document.querySelectorAll("#o .opt").forEach(b=>b.onclick=()=>{if(b.dataset.lock)return;const ok=+b.dataset.j===q[2];if(ok)c++;sfx(ok);
-document.querySelectorAll("#o .opt").forEach((x,j)=>{x.dataset.lock=1;if(j===q[2])x.classList.add("r")});if(!ok)b.classList.add("w");
-$("#fb").innerHTML=`<div class="tip">${ok?"أحسنتِ! ":"لا بأس. "}${q[3]}</div><button class="main" id="n">${n==Q.length-1?"النتيجة":"التالي"}</button>`;
-$("#n").onclick=()=>++n<Q.length?show():fin()})}
-function fin(){const sc=Math.round(c/Q.length*100);const prev=U.rec.g[0];if(prev==null||sc>prev)U.rec.g[0]=sc;U.rec.at=(U.rec.at||[]);U.rec.at.push({gate:1,sc,t:Date.now()});saveU();sfx(sc>=60);
-$("#app").innerHTML=`<div class="card hero"><h1>${sc}%</h1><p>${c} إجابات صحيحة من ${Q.length}</p><p>${sc>=60?"🎉 اجتزتِ البوابة الأولى! فُتحت البوابة الثانية.":"حاولي مرة أخرى بعد مراجعة الدروس. المطلوب 60% للانتقال."}</p><button class="main" onclick="home()">الرئيسية</button></div>`+foot()}
-show()}
 const LT=[["a","ay","Ay","/æ/","apple","/ˈæp.əl/"],["b","bee","Bee","/b/","ball","/bɔːl/"],["c","see","Cee","/k/","cat","/kæt/"],["d","dee","Dee","/d/","dog","/dɔːɡ/"],["e","ee","Ee","/ɛ/","egg","/ɛɡ/"],["f","eff","Eff","/f/","fish","/fɪʃ/"],["g","jee","Gee","/ɡ/","goat","/ɡoʊt/"],["h","aitch","Aitch","/h/","hat","/hæt/"],["i","eye","Eye","/ɪ/","igloo","/ˈɪɡ.luː/"],["j","jay","Jay","/dʒ/","jam","/dʒæm/"],["k","kay","Kay","/k/","kite","/kaɪt/"],["l","el","El","/l/","lion","/ˈlaɪ.ən/"],["m","em","Em","/m/","moon","/muːn/"],["n","en","En","/n/","nest","/nɛst/"],["o","oh","Oh","/ɑ/","octopus","/ˈɑːk.tə.pʊs/"],["p","pee","Pee","/p/","pen","/pɛn/"],["q","cue","Cue","/kw/","queen","/kwiːn/"],["r","ar","Ar","/r/","rabbit","/ˈræb.ɪt/"],["s","ess","Ess","/s/","sun","/sʌn/"],["t","tee","Tee","/t/","table","/ˈteɪ.bəl/"],["u","you","You","/ʌ/","umbrella","/ʌmˈbrɛl.ə/"],["v","vee","Vee","/v/","van","/væn/"],["w","double you","Double-U","/w/","water","/ˈwɔː.tər/"],["x","ex","Ex","/ks/","box","/bɑːks/"],["y","why","Why","/j/","yellow","/ˈjɛl.oʊ/"],["z","zee","Zee","/z/","zebra","/ˈziː.brə/"]];
 const hl=(w,l)=>{const i=w.indexOf(l);return i<0?w:w.slice(0,i)+"<mark>"+w[i]+"</mark>"+w.slice(i+1)};
-const LV=["","تأسيسي","تطبيق","متقدم","تميّز"];
-function shuf(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
-function pick(lv,n){return shuf(Q4.filter(q=>q[4]===lv)).slice(0,n)}
 function quiz(){quizRun(0,Q4,SPD,ACC)}
 lesson()}
 const Q4=[
@@ -279,11 +296,12 @@ $("#st").onclick=()=>go(0);
 function go(i){clearInterval(iv);if(i>=N)return fin();const{q,t}=seq[i],lb=t==="n"?"سؤال عادي · "+LVN[q[4]]:t==="s"?"⚡ تحدي السرعة":"🎯 تحدي الدقة";
 cardX(`<small>${i+1} من ${N} · ${lb}</small><div class="bar" style="margin:6px 0 14px"><i style="width:${i/N*100}%"></i></div>${t==="s"?'<div id="ts" style="text-align:center;font:800 32px Poppins;color:var(--gd)"></div>':""}<h3>${fx(q[0])}</h3>${optsX(q[1])}<div id="fb"></div>`);
 let over=false;const t0=Date.now();
-const done=(j,b)=>{if(over)return;over=true;clearInterval(iv);const ok=j===q[2];if(ok){R[t]++;if(FA){U.rec.gq[g]=(U.rec.gq[g]||0)+(t==="s"?2:1);saveU();gemTick()}}if(t==="s")R.sec=Math.min(20,Math.round((Date.now()-t0)/1000));sfx(ok);document.querySelectorAll("#o .opt").forEach((x,k)=>{x.dataset.l=1;if(k===q[2])x.classList.add("r")});if(b&&!ok)b.classList.add("w");$("#fb").innerHTML=`<div class="tip">${j===-1?"انتهى الوقت. ":ok?"أحسنتِ! ":"لا بأس. "}${fx(q[3])}</div><button class="main" id="n">${i===N-1?"النتيجة":"التالي"}</button>`;$("#n").onclick=()=>go(i+1)};
+const done=(j,b)=>{if(over)return;over=true;clearInterval(iv);const ok=j===q[2];if(ok){R[t]++;if(FA){U.rec.gq[g]=(U.rec.gq[g]||0)+(t==="s"?2:1);saveU();gemTick()}}if(t==="s")R.sec=Math.min(20,Math.max(1,Math.round((Date.now()-t0)/1000)));sfx(ok);document.querySelectorAll("#o .opt").forEach((x,k)=>{x.dataset.l=1;if(k===q[2])x.classList.add("r")});if(b&&!ok)b.classList.add("w");$("#fb").innerHTML=`<div class="tip">${j===-1?"انتهى الوقت. ":ok?"أحسنتِ! ":"لا بأس. "}${fx(q[3])}</div><button class="main" id="n">${i===N-1?"النتيجة":"التالي"}</button>`;$("#n").onclick=()=>go(i+1)};
 document.querySelectorAll("#o .opt").forEach(b=>b.onclick=()=>done(+b.dataset.j,b));
 if(t==="s"){const dl=t0+20000,tick=()=>{const l=Math.ceil((dl-Date.now())/1000),e=$("#ts");if(e)e.textContent="⏱ "+Math.max(l,0);if(l<=0)done(-1)};tick();iv=setInterval(tick,200)}}
 function fin(){const exT=N-1,exC=R.n+R.a,exam=Math.round(exC/exT*100),act=actPct(g),sc=act==null?exam:Math.round(.9*exam+.1*act),rs=U.rec.res=U.rec.res||{},r=rs["g"+g]=rs["g"+g]||{att:[]};r.att.push({sc,exam,act,n:R.n,s:R.s,sec:R.sec,a:R.a,t:Date.now()});const first=U.rec.g[g]==null;r.att[r.att.length-1].official=first;if(first){U.rec.g[g]=sc;r.off={exam,act,s:R.s,sec:R.sec};gemTick();setTimeout(()=>sfx("gate"),1100)}saveU();sfx(sc>=60?"win":false);
 cardX(`<div class="hero card" style="margin:0 0 14px"><h1>${sc}%</h1><p>الاختبار: ${exC} من ${exT}</p><p>${first?"✅ هذه نتيجتكِ الرسمية في البوابة.":"🔁 هذه محاولة تدريب. نتيجتكِ الرسمية المثبتة: "+U.rec.g[g]+"%"}</p>${sc<60&&first?"<p>راجعي الدروس ثم جرّبي إعادة التدريب، فالتعلم يتحسن بالمحاولة.</p>":""}</div><p>📝 الأسئلة العادية: ${R.n} من ${normal.length}<br>🎯 الدقة: ${R.a} من 1<br>📊 الاختبار: ${exam}%${act==null?"":" · 🧩 الأنشطة: "+act+"% (تحسب 10%)"}<br>⚡ السرعة: ${R.s} من 1${R.sec!=null?" خلال "+R.sec+" ثانية":""} (للإحصاء والمراكز فقط)</p><div style="margin-top:12px">${g===6?'<button class="main" id="pw7">التالي ← اكتبي فقرتكِ ✍️</button>':'<button class="main" id="hm2">الرئيسية</button> <button class="sec" id="rt">إعادة للتدريب</button>'}</div>`);if(g===6)$("#pw7").onclick=()=>gate7();else{$("#hm2").onclick=()=>home();$("#rt").onclick=()=>quizRun(g,Q,SP,AC,mix)}}}
+
 const L2=[
 {sm:"لا نحفظ الكلمة بترجمة واحدة، بل نتعلمها داخل جملة.",t:"ما المفردات؟ وكيف نحفظها؟",b:["المفردات (Vocabulary) هي الكلمات التي نعرفها ونستخدمها. معرفة ترجمة الكلمة وحدها لا تكفي، لأن للكلمة الواحدة أكثر من معنى حسب الجملة: كلمة light تعني «خفيف» في The bag is light، وتعني «ضوء» في Turn on the light.","لذلك نتعلم الكلمة داخل جملة، ونربطها بمعناها وصورتها ونطقها ومثال عليها، فتبقى في الذاكرة ونستطيع استخدامها."],s:["الكلمة الحيّة",["اقرئي الكلمة واسمعي نطقها.","تخيلي صورتها أو اربطيها بشيء تعرفينه.","اكتبي معناها بالعربية.","ضعيها في جملة قصيرة من إنشائك."]],x:[["book","كتاب","I read a book every week."],["light","خفيف / ضوء","The bag is light."],["window","نافذة","Open the window, please."]],er:"حفظ الكلمة بمعنى واحد فقط. عند قراءة جملة لا تختاري أول معنى تعرفينه، بل المعنى الذي يناسب الجملة.",q:["ما معنى light في الجملة: Please turn on the light؟",["ضوء","خفيف","ثقيل"],0]},
 {sm:"قسّمي الكلمة، انطقيها، ثم اكتبيها من الذاكرة.",t:"التهجئة الصحيحة",b:["التهجئة (Spelling) هي كتابة حروف الكلمة بالترتيب الصحيح. خطأ حرف واحد قد يجعل الكلمة غير مفهومة أو يغيّرها إلى كلمة أخرى، مثل form وfrom.","معظم الأخطاء تقع في الحروف المتجاورة والصامتة. الحل أن نقسم الكلمة إلى أجزاء صغيرة وننطق كل جزء ثم نكتبها من الذاكرة."],s:["قسّمي ثم اكتبي",["قسّمي الكلمة إلى أجزاء: be-cause.","انطقي كل جزء بصوت واضح.","غطي الكلمة واكتبيها من الذاكرة.","قارني وصححي الحرف الخاطئ فقط."]],x:[["friend","صديقة","She is my friend."],["because","لأن","I stay home because it is raining."],["beautiful","جميل","The garden is beautiful."]],er:"كتابة freind بدل friend. تذكري أن friend تنتهي بـ end. وكلمة because تُكتب خطأ becuase، والصحيح be-cause.",q:["أي كتابة صحيحة؟",["freind","friend","frend"],1]},
@@ -320,7 +338,7 @@ const bs=[...document.querySelectorAll(".tg button")];bs.forEach(b=>b.onclick=()
 $("#clr").onclick=()=>{if(p.length===W.length)return;p=[];$("#pw").textContent="";bs.forEach(x=>{x.disabled=false;x.style.opacity=1})}}
 function show(){if(i>=ACT2.length)return end();const a=ACT2[i];a.w?scr(a):a.s?wr(a):a.so?sortAct(a):a.ord?ordAct(a):mc(a)}
 function end(){const A=U.rec.act=U.rec.act||{},pv=A[gi+"-lab"];if(!pv){A[gi+"-lab"]={c,t:ACT2.length};saveU()}U.rec.lf=U.rec.lf||{};if(!U.rec.lf[gi]){U.rec.lf[gi]={c,t:ACT2.length};saveU()}
-sfx("win");cardX(`<h2>🎧 انتهى المختبر</h2><p>أجبتِ إجابة صحيحة على ${c} من ${ACT2.length}.</p>${miss.length?`<div class="tip"><b>كلمات للمراجعة:</b><br><span class="en">${[...new Set(miss)].join(" · ")}</span></div>`:"<p>ممتاز! لا توجد كلمات للمراجعة.</p>"}${RES.some(x=>x.gate===gi)?`<h3>📺 المصادر والفيديوهات التعليمية</h3>${resHTML(gi)}`:""}<div class="nav"><button class="sec" id="pv">رجوع للدروس</button><button class="main" id="qz">ابدئي الاختبار</button></div>`);$("#pv").onclick=()=>{k=L2.length-1;lesson()};$("#qz").onclick=()=>quizRun(gi,Q5,SPD2,ACC2,mix)}
+sfx("win");cardX(`<h2>🎧 انتهى المختبر</h2><p>أجبتِ إجابة صحيحة على ${c} من ${ACT2.length}.</p>${miss.length?`<div class="tip"><b>كلمات للمراجعة:</b><br><span class="en">${[...new Set(miss)].join(" · ")}</span></div>`:"<p>ممتاز! لا توجد كلمات للمراجعة.</p>"}<div class="nav"><button class="sec" id="pv">رجوع للدروس</button><button class="main" id="qz">ابدئي الاختبار</button></div>`);$("#pv").onclick=()=>{k=L2.length-1;lesson()};$("#qz").onclick=()=>quizRun(gi,Q5,SPD2,ACC2,mix)}
 show()}
 lesson()}
 
@@ -348,28 +366,113 @@ const SPD3=[["ما نوع كلمة book؟",["اسم","فعل","صفة"],0,"book 
 const ACC3=[["أي جملة فيها كلمة نوعها غير مناسب؟",["She speaks quiet.","She speaks quietly.","She is quiet."],0,"بعد الفعل speaks نحتاج ظرفًا: quietly."],["The happy students sing loudly. ما نوع الكلمتين happy وloudly على الترتيب؟",["صفة وظرف","اسم وظرف","صفة وفعل"],0,"happy تصف students، وloudly تبيّن كيف يغنون."],["أي كلمة تنتهي بـ ly لكنها ليست ظرفًا؟",["friendly","slowly","quickly"],0,"friendly صفة، كما في a friendly teacher."],["Her ___ was clear to everyone. نريد اسمًا:",["kindness","kind","kindly"],0,"بعد her نحتاج اسمًا: kindness."]];
 function gate3(){return gateGen(2,L3,ACT3,Q6,SPD3,ACC3,[[1,3],[2,3],[3,1],[4,1]])}
 function gate2(){return gateGen(1,L2,ACT2,Q5,SPD2,ACC2)}
+
 const SUPH=["0b8a558717db85a54926afa92a7f84dd53668372ef16c1c64fd4d48b47c1f019","475bb0bec75282dfed82a148c3eda36cc2976ec3c563a98e11ca358abc8e7f1c"];
-const SUPS=[["stats","📊","الإحصائيات","ملخص أعداد الطالبات والإنجاز والمعدلات.",null,["إجمالي الطالبات","أكملن الرحلة","متوسط المعدلات","نسبة المشاركة"]],
-["students","👩‍🎓","إدارة الطالبات","البحث بالاسم والفصل، وتعديل البيانات، وإعادة تعيين كلمة المرور دون كشفها، وحل تعارض الأسماء.",["الاسم الثلاثي","الصف","الفصل","التقدم","المتوسط"]],
-["classes","🏫","الصفوف والفصول","ترتيب الفصول ونسب المشاركة (المشاركات ÷ طالبات الفصل).",["الصف","الفصل","عدد المسجلات","نسبة المشاركة","المتوسط"]],
-["progress","📈","متابعة التقدم","آخر بوابة ومحطة لكل طالبة.",["الطالبة","آخر بوابة","آخر محطة","الأنشطة المنجزة"]],
-["results","📝","نتائج البوابات","النتيجة الرسمية الأولى لكل بوابة، ومحاولات التدريب في سجل منفصل.",["الطالبة","ب1","ب2","ب3","ب4","ب5","ب6","ب7","الفقرة","المعدل النهائي"]],
-["content","📚","إدارة المحتوى والدروس","شروحات الدروس والأمثلة والاستراتيجيات والعبارات.",null],
-["acts","🧩","إدارة الأنشطة","أنشطة المختبر في كل بوابة.",null],
-["bank","❓","بنك الأسئلة","الأسئلة ومستوياتها وتفسيراتها.",null],
-["res","📺","المصادر والفيديوهات","اسم القناة واسم المقطع والوصف والرابط والبوابة والترتيب.",["البوابة","القناة","المقطع","الرابط"]],
-["cert","🎓","الشهادات","القوالب وإعدادات الإصدار.",["الطالبة","الحالة","رقم التحقق","تاريخ الإصدار","القالب"]],
-["gems","💎","الجواهر والإنجازات","مكافآت الإنجاز دون تكرار.",["الطالبة","الإنجاز","التاريخ"]],
-["fb","💬","المشاركات والآراء","التقييمات بالنجوم والاقتراحات.",["الطالبة","التقييم","الرأي"]],
-["set","⚙️","الإعدادات","عبارات الترحيب وشريط الإعلان والصوتيات.",null],
-["mod","🛡️","المشاركات والتعليقات","المشاركات «بانتظار المراجعة» (قبول أو رفض أو تعديل الظهور) والتعليقات والإعجابات وحذف المخالف.",["العنوان","الطالبة","الحالة","التاريخ"]],
-["accounts","🔑","إدارة الحسابات","البحث عن حساب، وإيقافه أو استعادته، وإعادة تعيين كلمة المرور دون كشفها وبتوثيق العملية.",["الطالبة","الصف والفصل","حالة الحساب","آخر دخول"]],
-["audit","📜","سجل الإجراءات","كل تعديل إداري مهم: من فعله ومتى وعلى أي حساب.",["الوقت","المشرفة","الإجراء","الحساب"]],
-["rep","🗂️","التقارير والتصدير","تقارير الطالبات والفصول وتصدير CSV.",["التقرير","النطاق","الحالة"]]];
-function supEnter(){if(window.SUPOK)return supPanel("stats");cardX(`<h2>🔐 بوابة المشرفة</h2><p>أدخلي كلمة السر للدخول.</p><input id="sp" type="password" autocomplete="off"><div id="se" style="color:var(--bad);font-weight:700"></div><button class="main" id="sg">دخول</button> <button class="sec" id="sb">رجوع</button><div class="note">نسخة تجريبية غير مؤمنة. تُستبدل بتسجيل دخول عبر الخادم عند الربط.</div>`);$("#sb").onclick=()=>U?home():welcome();$("#sg").onclick=async()=>{try{if(SUPH.includes(await hash($("#sp").value.trim().toLowerCase().replace(/\s+/g," "),"ep-sup")))supPanel("stats");else $("#se").textContent="كلمة السر غير صحيحة."}catch(e){$("#se").textContent="تعذّر التحقق على هذا المتصفح."}}}
-function supPanel(k){window.SUPOK=true;setTheme(-1);const s=SUPS.find(x=>x[0]===k)||SUPS[0],K=s[0],real={content:`<ul><li>البوابة 1: ${L1.length} دروس</li><li>البوابة 2: ${L2.length} دروس</li><li>البوابة 3: ${L3.length} دروس</li><li>البوابة 4: ${L4G.length} دروس</li><li>البوابة 5: ${L5G.length} دروس</li><li>البوابة 6: ${L6G.length} دروس</li><li>البوابة 7: ${L7G.length} دروس</li></ul>`,acts:`<ul><li>البوابة 2: ${ACT2.length} أنشطة</li><li>البوابة 3: ${ACT3.length} أنشطة</li><li>البوابة 4: ${ACT4.length} أنشطة</li><li>البوابة 5: ${ACT5.length} أنشطة</li><li>البوابة 6: ${ACT6.length} أنشطة</li><li>البوابة 7: ${ACT7.length} أنشطة</li></ul>`,bank:`<ul><li>البوابة 2: ${Q5.length} سؤالًا + ${SPD2.length} سرعة + ${ACC2.length} دقة</li><li>البوابة 3: ${Q6.length} سؤالًا + ${SPD3.length} سرعة + ${ACC3.length} دقة</li><li>البوابة 4: ${Q7.length} سؤالًا + ${SPD4.length} سرعة + ${ACC4.length} دقة</li><li>البوابة 5: ${Q8.length} سؤالًا + ${SPD5.length} سرعة + ${ACC5.length} دقة</li><li>البوابة 6: ${Q9.length} سؤالًا + ${SPD6.length} سرعة + ${ACC6.length} دقة</li><li>البوابة 7: ${Q10.length} سؤالًا + ${SPD7.length} سرعة + ${ACC7.length} دقة</li></ul>`,set:`<ul><li>النتيجة الرسمية: أول محاولة فقط</li><li>درجة البوابة = 90% اختبار + 10% أنشطة</li><li>السرعة للإحصاء والمراكز فقط</li><li>مدة تحدي السرعة: 20 ثانية</li></ul>`}[K]||"";
-cardX(`<div class="stabs">${SUPS.map(x=>`<button class="stab ${x[0]===K?"on":""}" data-k="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div><h2>${s[1]} ${s[2]}</h2><p>${s[3]}</p><div class="note">🔌 نسخة تجريبية غير مؤمنة. لا تُعرض بيانات الطالبات الحقيقية هنا قبل ربط الخادم وقاعدة البيانات.</div>${K==="stats"?`<div class="grid" style="margin-top:12px">${s[5].map(x=>`<div class="tip"><small>${x}</small><br><b style="font-size:22px">—</b></div>`).join("")}</div>`:""}${real?`<div class="tip"><b>المتوفر في المنصة الآن:</b>${real}</div>`:""}${s[4]?`<div class="tw"><table class="cmp"><tr>${s[4].map(c=>`<th>${c}</th>`).join("")}</tr><tr><td colspan="${s[4].length}">لا توجد بيانات بعد. ستظهر بعد ربط الخادم.</td></tr></table></div>`:""}<p><button class="sec" id="so">خروج من لوحة المشرفة</button></p>`);
-document.querySelectorAll(".stab").forEach(b=>b.onclick=()=>supPanel(b.dataset.k));$("#so").onclick=()=>{window.SUPOK=false;U?home():welcome()}}
+const SUPS=[
+["stats","📊","الإحصائيات","ملخص أعداد الطالبات والإنجاز والمعدلات ونسب الدخول."],
+["students","👩‍🎓","إدارة الطالبات","قائمة الطالبات المسجلات ومعدلاتهن وجواهرهن وسرعتهن."],
+["classes","🏫","الصفوف والفصول","ترتيب الفصول ونسب المشاركة ومتوسط الدرجات."],
+["results","📝","نتائج البوابات","النتيجة الرسمية الأولى لكل بوابة والفقرة والمعدل النهائي."],
+["fast","⚡","قائمة الأسرع","أفضل أزمنة الإجابة الصحيحة للطالبات مع الدقة."],
+["mod","🌟","المشاركات والصور","مشاركات الطالبات بالصور مع إمكانية الإضافة أو الحذف."],
+["fb","💬","آراء الطالبات","التعليقات والآراء المسجلة في المنصة."],
+["content","📚","المحتوى والبنك","ملخص الدروس والأنشطة وبنك الأسئلة في المنصة."],
+["rep","🗂️","التصدير","تصدير بيانات الطالبات ودرجاتهن بصيغة CSV."]
+];
+function allStudents(){return Object.entries(users()).filter(([,r])=>r&&r.name).map(([k,r])=>({key:k,rec:r}))}
+function bestSpeedOf(r){
+  let best=null,att=0,ok=0;
+  Object.keys(r.res||{}).forEach(k=>{
+    ((r.res[k]||{}).att||[]).forEach(a=>{
+      if(a.sec!=null){att++;if(a.s===1){ok++;if(best===null||a.sec<best)best=a.sec}}
+    });
+  });
+  return{best,att,ok,acc:att?Math.round(100*ok/att):0};
+}
+function supEnter(){
+  if(window.SUPOK)return supPanel("stats");
+  cardX(`<h2>🔐 بوابة المشرفة</h2><p>أدخلي كلمة السر للدخول.</p><input id="sp" type="password" autocomplete="off"><div id="se" style="color:var(--bad);font-weight:700"></div><button class="main" id="sg">دخول</button> <button class="sec" id="sb">رجوع</button>`);
+  $("#sb").onclick=()=>U?home():welcome();
+  $("#sg").onclick=async()=>{
+    const val=$("#sp").value.trim().toLowerCase().replace(/\s+/g," ");
+    if(!val)return $("#se").textContent="أدخلي كلمة السر.";
+    try{
+      if(SUPH.includes(await hash(val,"ep-sup")))supPanel("stats");
+      else $("#se").textContent="كلمة السر غير صحيحة.";
+    }catch(e){$("#se").textContent="تعذّر التحقق."}
+  };
+}
+function supPanel(k){
+  window.SUPOK=true;setTheme(-1);
+  const s=SUPS.find(x=>x[0]===k)||SUPS[0],K=s[0];
+  const sts=allStudents(),names=sts.map(x=>x.rec.name);
+  const totalSt=sts.length;
+  const activeSt=sts.filter(x=>x.rec.g.some(v=>v!=null)||Object.keys(x.rec.act||{}).length>0).length;
+  const activePct=totalSt?Math.round(activeSt/totalSt*100):0;
+  const compSt=sts.filter(x=>x.rec.cert||(x.rec.g.every(v=>v!=null)&&x.rec.para)).length;
+  const avgs=sts.map(x=>avgOf(x.rec)).filter(v=>v>0);
+  const genAvg=avgs.length?Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length):0;
+
+  let bodyHTML="";
+  if(K==="stats"){
+    bodyHTML=`<div class="grid" style="margin-top:12px">
+      <div class="tip"><small>إجمالي الطالبات المسجلات</small><br><b style="font-size:24px">${totalSt}</b></div>
+      <div class="tip"><small>نسبة الطالبات اللاتي دخلن وتفاعلن</small><br><b style="font-size:24px">${activePct}% (${activeSt} من ${totalSt})</b></div>
+      <div class="tip"><small>أكملن الرحلة بالكامل</small><br><b style="font-size:24px">${compSt}</b></div>
+      <div class="tip"><small>متوسط المعدلات العام</small><br><b style="font-size:24px">${genAvg}%</b></div>
+    </div>`;
+  }else if(K==="students"){
+    bodyHTML=sts.length?`<div class="tw"><table class="cmp"><tr><th>الطالبة</th><th>الصف والفصل</th><th>البوابات</th><th>المعدل</th><th>الجواهر</th><th>أفضل سرعة</th><th>إجراء</th></tr>${sts.map(x=>{
+      const r=x.rec,sp=bestSpeedOf(r),dn=displayName(r.name,names);
+      return`<tr><td><b>${esc(dn)}</b></td><td>${esc(r.grade)} / ${esc(r.cls)}</td><td>${r.g.filter(v=>v!=null).length}/7</td><td><b>${avgOf(r)}%</b></td><td>${jewels(r)} 💎</td><td>${sp.best!=null?sp.best+" ث ("+sp.acc+"%)":"—"}</td><td><button class="sec" data-delst="${esc(x.key)}" style="padding:4px 10px;font-size:12px">حذف</button></td></tr>`;
+    }).join("")}</table></div>`:`<div class="res">لا توجد طالبات مسجلات حتى الآن.</div>`;
+  }else if(K==="classes"){
+    const map={};
+    sts.forEach(x=>{
+      const r=x.rec,ck=r.grade+" / "+r.cls;
+      if(!map[ck])map[ck]={c:ck,n:0,act:0,sum:0,scored:0};
+      map[ck].n++;
+      if(r.g.some(v=>v!=null)||Object.keys(r.act||{}).length>0)map[ck].act++;
+      const a=avgOf(r);if(a>0){map[ck].sum+=a;map[ck].scored++}
+    });
+    const rows=Object.values(map).map(c=>({...c,pct:c.n?Math.round(c.act/c.n*100):0,avg:c.scored?Math.round(c.sum/c.scored):0})).sort((a,b)=>b.avg-a.avg||b.pct-a.pct);
+    bodyHTML=rows.length?`<div class="tw"><table class="cmp"><tr><th>الصف / الفصل</th><th>المسجلات</th><th>نسبة التفاعل</th><th>متوسط المعدل</th></tr>${rows.map(c=>`<tr><td><b>${esc(c.c)}</b></td><td>${c.n}</td><td>${c.pct}%</td><td><b>${c.avg}%</b></td></tr>`).join("")}</table></div>`:`<div class="res">لا توجد بيانات فصول بعد.</div>`;
+  }else if(K==="results"){
+    bodyHTML=sts.length?`<div class="tw"><table class="cmp"><tr><th>الطالبة</th><th>الفصل</th><th>ب1</th><th>ب2</th><th>ب3</th><th>ب4</th><th>ب5</th><th>ب6</th><th>ب7</th><th>الفقرة</th><th>المعدل</th></tr>${sts.map(x=>{
+      const r=x.rec,dn=displayName(r.name,names);
+      return`<tr><td><b>${esc(dn)}</b></td><td>${esc(r.grade)}/${esc(r.cls)}</td>${r.g.map(v=>`<td>${v!=null?v+"%":"—"}</td>`).join("")}<td>${r.para?r.para.score+"%":"—"}</td><td><b>${avgOf(r)}%</b></td></tr>`;
+    }).join("")}</table></div>`:`<div class="res">لا توجد نتائج مسجلة بعد.</div>`;
+  }else if(K==="fast"){
+    const fl=sts.map(x=>{const sp=bestSpeedOf(x.rec);return{n:displayName(x.rec.name,names),c:x.rec.grade+" / "+x.rec.cls,sec:sp.best,acc:sp.acc}}).filter(x=>x.sec!=null).sort((a,b)=>a.sec-b.sec||b.acc-a.acc);
+    bodyHTML=fl.length?`<div class="tw"><table class="cmp"><tr><th>المركز</th><th>الطالبة</th><th>الصف والفصل</th><th>أسرع زمن</th><th>الدقة</th></tr>${fl.map((f,i)=>`<tr><td>${i+1}</td><td><b>${esc(f.n)}</b></td><td>${esc(f.c)}</td><td><b>${f.sec} ث</b></td><td>${f.acc}%</td></tr>`).join("")}</table></div>`:`<div class="res">لم تُسجل إجابات سرعة صحيحة بعد.</div>`;
+  }else if(K==="mod"){
+    const pts=partsAll();
+    bodyHTML=pts.length?pts.map(p=>`<div class="pcard">${p.img?`<img src="${p.img}" alt="">`:""}<div><b>${esc(p.title)}</b><p>${esc(p.desc||"")}</p><small>${esc(p.dn)} · ${esc(p.cls)}</small><br><button class="sec" data-delpt="${esc(p.id)}" style="margin-top:6px;padding:4px 12px;font-size:12px">حذف المشاركة</button></div></div>`).join(""):`<div class="res">لا توجد مشاركات مرسلة بعد.</div>`;
+  }else if(K==="fb"){
+    const cms=cmAll().slice().reverse();
+    bodyHTML=cms.length?cms.map(c=>`<div class="cmt"><div><b>${esc(c.dn)}</b> <small>${esc(c.cls)}</small></div><p>${esc(c.text)}</p><button class="sec" data-delcm="${esc(c.id)}" style="padding:4px 10px;font-size:12px">حذف</button></div>`).join(""):`<div class="res">لا توجد آراء مرسلة بعد.</div>`;
+  }else if(K==="content"){
+    bodyHTML=`<div class="tip"><b>محتوى المنصة الجاهز:</b><ul><li>7 بوابات تعليمية متكاملة بالدروس والأمثلة والتدريبات</li><li>مختبر صوتي تفاعلي بـ 26 حرفًا ونطق صوتي</li><li>بنك أسئلة متدرج + تحدي سرعة 20 ثانية + تقييم آلي للفقرة + شهادات إتمام</li></ul></div>`;
+  }else if(K==="rep"){
+    bodyHTML=`<div class="tip"><p>اضغطي لتنزيل ملف CSV شامل بأسماء الطالبات، الفصول، نتائج البوابات السبع، درجة الفقرة، المعدل النهائي، الجواهر، وأسرع زمن.</p><button class="main" id="expcsv">📥 تحميل التقرير (CSV)</button></div>`;
+  }
+
+  cardX(`<div class="stabs">${SUPS.map(x=>`<button class="stab ${x[0]===K?"on":""}" data-k="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div><h2>${s[1]} ${s[2]}</h2><p>${s[3]}</p>${bodyHTML}<p style="margin-top:14px"><button class="sec" id="so">خروج من لوحة المشرفة</button></p>`);
+  document.querySelectorAll(".stab").forEach(b=>b.onclick=()=>supPanel(b.dataset.k));
+  document.querySelectorAll("[data-delst]").forEach(b=>b.onclick=()=>{const us=users();delete us[b.dataset.delst];db.set("ep_users",us);supPanel("students")});
+  document.querySelectorAll("[data-delpt]").forEach(b=>b.onclick=()=>{const a=partsAll().filter(x=>x.id!==b.dataset.delpt);db.set("ep_parts",a);supPanel("mod")});
+  document.querySelectorAll("[data-delcm]").forEach(b=>b.onclick=()=>{const a=cmAll().filter(x=>x.id!==b.dataset.delcm);db.set("ep_comments",a);supPanel("fb")});
+  if($("#expcsv"))$("#expcsv").onclick=()=>{
+    const head=["الاسم","الصف","الفصل","ب1","ب2","ب3","ب4","ب5","ب6","ب7","الفقرة","المعدل","الجواهر","أسرع زمن"];
+    const lines=[head.join(",")].concat(sts.map(x=>{
+      const r=x.rec,sp=bestSpeedOf(r);
+      return[displayName(r.name,names),r.grade,r.cls,...r.g.map(v=>v??""),r.para?r.para.score:"",avgOf(r),jewels(r),sp.best??""].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",");
+    }));
+    const blob=new Blob(["\uFEFF"+lines.join("\n")],{type:"text/csv;charset=utf-8;"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="english-path-report.csv";a.click();
+  };
+  $("#so").onclick=()=>{window.SUPOK=false;U?home():welcome()};
+}
 
 function tb(h,rows){return`<div style="overflow-x:auto"><table class="cmp"><tr>${h.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${fx(c)}</td>`).join("")}</tr>`).join("")}</table></div>`}
 const L4G=[
@@ -442,7 +545,6 @@ const Q9=[["كلمة tomorrow تدل على أي زمن؟",["المستقبل","
 const SPD6=[["ما ماضي go؟",["went","goes","will go"],0,"went هو ماضي go."],["كلمة soon تدل على:",["المستقبل","الماضي","الحاضر"],0,"soon تعني قريبًا."],["اختاري: I ___ study tomorrow.",["will","did","does"],0,"tomorrow مستقبل."],["last week تدل على:",["الماضي","الحاضر","المستقبل"],0,"last week الأسبوع الماضي."]];
 const ACC6=[["اختاري الجملة الصحيحة تمامًا:",["She didn't see her friend yesterday.","She didn't saw her friend yesterday.","She doesn't see her friend yesterday."],0,"yesterday ماضٍ، وبعد didn't نستخدم الفعل الأساسي."],["My sister ___ for the exam every day, and tomorrow she ___ again. (study)",["studies / will study","study / will studies","studied / will study"],0,"every day حاضر مع she: studies، وtomorrow: will study."],["Does she watch TV every day؟ ما الخطأ في Does she watches TV every day؟",["watches تعود إلى watch بعد does","لا خطأ","نحتاج did"],0,"بعد Does يعود الفعل لصورته الأساسية."],["Yesterday, they ___ to the park and ___ football. (go, play)",["went / played","go / play","went / play"],0,"كلاهما ماضٍ: went وplayed."]];
 function gate6(){return gateGen(5,L6G,ACT6,Q9,SPD6,ACC6,[[1,3],[2,3],[3,1],[4,1]])}
-
 Q9.forEach((q,i)=>q.push([2,0,1,2,0,1,1,0,2,1,1,2,0,2,1,1][i]));
 
 const L7G=[
@@ -491,14 +593,14 @@ function allScores(){const r=U.rec;return r.para?[...r.g,r.para.score]:null}
 function allDone(){const a=allScores();return!!a&&a.every(x=>x!=null)}
 function finalize(){const r=U.rec;if(r.cert||!allDone())return;const sc=allScores(),sum=sc.reduce((a,b)=>a+b,0);r.cert={avg:Math.round(sum/8),exact:+(sum/8).toFixed(2),scores:sc,t:Date.now(),code:genCode(),tpl:0,name:r.name,grade:r.grade,cls:r.cls};saveU()}
 function certHTML(c,tpl){const d=new Intl.DateTimeFormat("ar-SA-u-ca-gregory",{year:"numeric",month:"long",day:"numeric"}).format(new Date(c.t)),big=c.name.length>22?"4.8cqw":"6cqw";
-return`<div class="cb"><div class="cert ct${tpl}"><div class="c-top"><span class="en">English Path</span><span>المتوسطة الأولى والثانية بالخبر</span></div><div><div class="c-mini">أساسيات اللغة الإنجليزية · English Path</div><div class="c-title">شهادة إتمام الرحلة التعليمية</div></div><div><div class="c-mini">تُمنح هذه الشهادة للطالبة</div><div class="c-name" style="font-size:${big}">${c.name}</div><div class="c-mini">${c.grade} · الفصل ${c.cls}</div></div><div><div class="c-mini">وذلك لإتمامها الرحلة التعليمية بمعدل نهائي</div><div class="c-pct">${c.avg}%</div></div><div class="c-meta"><span>تاريخ إتمام الرحلة: ${d}</span><span>رقم التحقق: <bdi class="en">${c.code}</bdi></span></div><div class="c-sign"><div><small>المديرة</small><b>أ. نورة العتيبي</b></div><div><small>وكيلة المدرسة</small><b>أ. بنان عسيري</b></div><div><small>إشراف المعلمة الداعمة</small><b>أ. عزيزة العنزي</b></div><div><small>إعداد الطالبة</small><b>سارة محمد</b></div></div></div></div>`}
+return`<div class="cb"><div class="cert ct${tpl}"><div class="c-top"><span class="en">English Path</span><span>المتوسطة الأولى والثانية بالخبر</span></div><div><div class="c-mini">أساسيات اللغة الإنجليزية · English Path</div><div class="c-title">شهادة إتمام الرحلة التعليمية</div></div><div><div class="c-mini">تُمنح هذه الشهادة للطالبة</div><div class="c-name" style="font-size:${big}">${c.name}</div><div class="c-mini">${c.grade} · الفصل ${c.cls}</div></div><div><div class="c-mini">وذلك لإتمامها الرحلة التعليمية بمعدل نهائي</div><div class="c-pct">${c.avg}%</div></div><div class="c-meta"><span>تاريخ إتمام الرحلة: ${d}</span><span>رقم التحقق: <bdi class="en">${c.code}</bdi></span></div><div class="c-sign"><div><small>المديرة</small><b>أ. نورة العتيبي</b></div><div><small>وكيلة المدرسة</small><b>أ. بنان عسيري</b></div><div><small>إشراف المعلمة الداعمة</small><b>أ. عزيزة العنزي</b></div><div><small>المبادرة</small><b>مانحة خبرة</b></div></div></div></div>`}
 function certCard(){const c=U.rec.cert,f=allDone();return`<div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:6px solid #e8896f"><div><b>🎓 شهادتي</b><br><small>${c?"أنجزتِ الرحلة بمعدل "+c.avg+"%. اضغطي لعرضها وطباعتها.":f?"أكملتِ الرحلة، اضغطي لعرض شهادتك.":"تُفتح بعد إكمال البوابات السبع وكتابة الفقرة."}</small></div><button class="${c||f?"main":"sec"}" id="cc" ${c||f?"":"disabled"}>${c||f?"عرض شهادتي":"مقفلة"}</button></div>`}
 function celebrate(){const r=U.rec,c=r.cert;setTheme(-1);sfx("win");const sc=c.scores,nm=["البوابة 1","البوابة 2","البوابة 3","البوابة 4","البوابة 5","البوابة 6","البوابة 7","الفقرة"];
 cardX(`<div class="hero card" style="margin:0 0 14px"><small>أساسيات اللغة الإنجليزية</small><h2 style="margin:6px 0">🎉 مبارك يا ${r.name.split(" ")[0]}! أتممتِ الرحلة</h2><p>${r.name}</p><h1 style="font-size:64px;margin:6px 0">${c.avg}%</h1><p>معدلكِ النهائي. كل خطوة صنعتِ بها إنجازكِ ✨</p></div><div class="tw"><table class="cmp"><tr>${nm.map(x=>`<th>${x}</th>`).join("")}</tr><tr>${sc.map(x=>`<td>${x}%</td>`).join("")}</tr></table></div><p class="note">المعدل = مجموع النتائج الرسمية الثماني ÷ 8، وتُستخدم أول نتيجة رسمية لكل بوابة.</p><div style="display:grid;gap:8px"><button class="main" id="vc">عرض شهادتي</button><button class="sec" id="gp">الانتقال إلى المراكز والمشاركات</button><button class="sec" id="rv">مراجعة دروس البوابة السابعة</button><button class="sec" id="hm3">الرئيسية</button></div>`);
 $("#vc").onclick=()=>certPage();$("#gp").onclick=()=>p8();$("#hm3").onclick=()=>home();$("#rv").onclick=()=>gateGen(6,L7G,ACT7,Q10,SPD7,ACC7,[[1,3],[2,3],[3,1],[4,1]])}
 function paraScreen(){const r=U.rec;let tp=0;setTheme(6);
-const draw=()=>{const done=!!r.para;cardX(`<small>البوابة 7 · اكتبي فقرتك بنفسك</small><h2>✍️ اكتبي فقرتك بنفسك</h2>${done?`<div class="tip">اعتمدتِ فقرتكِ. درجتها الرسمية <b>${r.para.score}%</b>.</div><div class="tip" dir="ltr" style="text-align:left">${r.para.text.replace(/</g,"&lt;")}</div>`:`<p>اختاري موضوعًا:</p><div style="display:flex;flex-wrap:wrap;gap:8px;direction:ltr">${TOPICS.map((t,i)=>`<button class="sec ${i===tp?"on":""}" data-p="${i}">${t[0]}</button>`).join("")}</div><div class="tip"><b>قبل الكتابة:</b><ol><li>ابدئي بجملة رئيسية واضحة.</li><li>أضيفي ما تستطيعين من جمل لتوضحي الفكرة، فالفقرة القصيرة مقبولة.</li><li>استخدمي أدوات الربط.</li><li>اختمي بجملة مناسبة.</li><li>راجعي الترقيم والحروف الكبيرة.</li></ol></div><textarea id="pt" dir="ltr" rows="9" placeholder="Write your paragraph here..." style="width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--lav);font:500 16px Poppins,Tajawal"></textarea><small id="wc">0 كلمة</small><div id="fb"></div><div style="margin-top:10px"><button class="main" id="ev">قيّمي فقرتي</button> <button class="sec" id="sv" disabled>اعتمدي فقرتي نهائيًا</button></div><p class="note">لا يوجد حد أدنى لعدد الكلمات أو الجمل، والتقييم مشجّع ويركز على الفكرة والمحاولة. هو تقييم آلي مساعد يمكن للمعلمة أو المشرفة مراجعته. تستطيعين التعديل وإعادة التقييم قبل الاعتماد، وبعد الاعتماد تُثبت الدرجة.</p>`}<div style="margin-top:12px"><button class="sec" id="hm3">الرئيسية</button></div>`);
-$("#hm3").onclick=()=>home();if(done){if(r.cert){const b=document.createElement("button")}return}
+const draw=()=>{const done=!!r.para;cardX(`<small>البوابة 7 · اكتبي فقرتك بنفسك</small><h2>✍️ اكتبي فقرتك بنفسك</h2>${done?`<div class="tip">اعتمدتِ فقرتكِ. درجتها الرسمية <b>${r.para.score}%</b>.</div><div class="tip" dir="ltr" style="text-align:left">${r.para.text.replace(/</g,"&lt;")}</div>`:`<p>اختاري موضوعًا:</p><div style="display:flex;flex-wrap:wrap;gap:8px;direction:ltr">${TOPICS.map((t,i)=>`<button class="sec ${i===tp?"on":""}" data-p="${i}">${t[0]}</button>`).join("")}</div><div class="tip"><b>قبل الكتابة:</b><ol><li>ابدئي بجملة رئيسية واضحة.</li><li>أضيفي ما تستطيعين من جمل لتوضحي الفكرة، فالفقرة القصيرة مقبولة.</li><li>استخدمي أدوات الربط.</li><li>اختمي بجملة مناسبة.</li><li>راجعي الترقيم والحروف الكبيرة.</li></ol></div><textarea id="pt" dir="ltr" rows="9" placeholder="Write your paragraph here..." style="width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--lav);font:500 16px Poppins,Tajawal"></textarea><small id="wc">0 كلمة</small><div id="fb"></div><div style="margin-top:10px"><button class="main" id="ev">قيّمي فقرتي</button> <button class="sec" id="sv" disabled>اعتمدي فقرتي نهائيًا</button></div><p class="note">تستطيعين التعديل وإعادة التقييم قبل الاعتماد، وبعد الاعتماد تُثبت الدرجة وتُصدر شهادتكِ تلقائيًا.</p>`}<div style="margin-top:12px"><button class="sec" id="hm3">الرئيسية</button></div>`);
+$("#hm3").onclick=()=>home();if(done)return;
 document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{tp=+b.dataset.p;document.querySelectorAll("[data-p]").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#sv").disabled=true});
 let last=null;$("#pt").oninput=()=>{const n=($("#pt").value.match(/[A-Za-z']+/g)||[]).length;$("#wc").textContent=n+" كلمة";$("#sv").disabled=true};
 $("#ev").onclick=()=>{const v=$("#pt").value,e=evalPara(v,TOPICS[tp][1]);last=e;if(!e.ok){$("#fb").innerHTML=`<div class="err">${e.reason}</div>`;$("#sv").disabled=true;return}sfx(true);$("#sv").disabled=false;$("#fb").innerHTML=`<div class="tip"><b>درجتكِ المبدئية: ${e.total}%</b><br>الفكرة ${e.crit[0]}/25 · الترابط ${e.crit[1]}/25 · المفردات والقواعد ${e.crit[2]}/25 · الترقيم ${e.crit[3]}/25</div><div class="tip">✅ ${e.strengths.join("<br>✅ ")}</div>${e.tips.length?`<div class="tip">💡 ${e.tips.join("<br>💡 ")}</div>`:""}`};
@@ -519,26 +621,96 @@ const draw=()=>{const old=document.querySelector("#cf");if(old&&old.remove)old.r
 $("#cfx").onclick=()=>{const e=document.querySelector("#cf");if(e&&e.remove)e.remove()};$("#cft").onclick=()=>{r.cert.tpl=(r.cert.tpl+1)%3;saveU();draw()}};draw()}
 function certPage(){certFull()}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function sampleBoards(){const gr=["أول متوسط","ثاني متوسط","ثالث متوسط"],P=i=>({n:"طالبة "+(i+1),c:gr[i%3]+" / "+((i*2)%5+1)});
-const gems=Array.from({length:12},(_,i)=>({...P(i),v:520-i*37})),speed=Array.from({length:10},(_,i)=>({...P(i+3),sec:+(6.2+i*1.7).toFixed(1),acc:[100,100,96,100,92,96,88,92,84,88][i]}));
-const cls=[[2,3,.88,.7,.8],[1,2,.82,.66,.74],[3,5,.8,.6,.7],[2,1,.76,.58,.72],[1,4,.74,.52,.66],[3,2,.7,.5,.64],[2,5,.66,.46,.6],[1,1,.62,.4,.55],[3,3,.58,.36,.5],[2,2,.52,.3,.46]].map(x=>({c:gr[x[0]-1]+" / "+x[1],p:x[2],k:x[3],a:x[4],v:Math.round(100*(.4*x[2]+.3*x[3]+.3*x[4]))})).sort((a,b)=>b.v-a.v);return{gems,speed,cls}}
+
+function liveBoards(){
+  const sts=allStudents(),names=sts.map(x=>x.rec.name);
+  const gems=sts.map(x=>({n:displayName(x.rec.name,names),c:x.rec.grade+" / "+x.rec.cls,v:jewels(x.rec)})).sort((a,b)=>b.v-a.v);
+  const speed=sts.map(x=>{const sp=bestSpeedOf(x.rec);return{n:displayName(x.rec.name,names),c:x.rec.grade+" / "+x.rec.cls,sec:sp.best,acc:sp.acc}}).filter(x=>x.sec!=null).sort((a,b)=>a.sec-b.sec||b.acc-a.acc);
+  const cmap={};
+  sts.forEach(x=>{
+    const r=x.rec,ck=r.grade+" / "+r.cls;
+    if(!cmap[ck])cmap[ck]={c:ck,n:0,doneSum:0,actSum:0};
+    cmap[ck].n++;
+    cmap[ck].doneSum+=(r.g.filter(v=>v!=null).length/7);
+    cmap[ck].actSum+=Math.min(1,Object.keys(r.act||{}).length/10);
+  });
+  const cls=Object.values(cmap).map(c=>({c:c.c,v:Math.round(100*(0.6*(c.doneSum/c.n)+0.4*(c.actSum/c.n)))})).sort((a,b)=>b.v-a.v);
+  const compCount=sts.filter(x=>x.rec.cert||x.rec.g.every(v=>v!=null)).length;
+  return{gems,speed,cls,compCount};
+}
 const PAL=["#e8896f","#2a9bb0","#7e4fd0","#4fae8c","#d9768f","#4f72d6","#b57bd6","#e0a64f"];
 function bdg(i){const bg=i===0?"linear-gradient(135deg,#f0d56e,#c9a24a)":i===1?"linear-gradient(135deg,#dfe3ea,#9aa3b0)":i===2?"linear-gradient(135deg,#e6b088,#b0703c)":PAL[i%PAL.length];return`<span class="bd" style="background:${bg}">${i<3?["🥇","🥈","🥉"][i]:i+1}</span>`}
-function rowsHTML(list,fm){return list.map((x,i)=>`<div class="rk" style="--rc:${PAL[i%PAL.length]}">${bdg(i)}<div class="rn"><b>${x.n||x.c}</b><small>${x.n?x.c:""}</small></div><div class="rv">${fm(x)}</div></div>`).join("")}
+function rowsHTML(list,fm){return list.length?list.map((x,i)=>`<div class="rk" style="--rc:${PAL[i%PAL.length]}">${bdg(i)}<div class="rn"><b>${esc(x.n||x.c)}</b><small>${x.n?esc(x.c):""}</small></div><div class="rv">${fm(x)}</div></div>`).join(""):`<div class="res">لا توجد بيانات مسجلة حتى الآن.</div>`}
+
+const partsAll=()=>db.get("ep_parts",[]);
+function resizeImage(file,maxW){
+  return new Promise((res,rej)=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const img=new Image();
+      img.onload=()=>{
+        const scale=Math.min(1,maxW/img.width);
+        const cv=document.createElement("canvas");
+        cv.width=Math.round(img.width*scale);cv.height=Math.round(img.height*scale);
+        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+        res(cv.toDataURL("image/jpeg",0.78));
+      };
+      img.onerror=rej;
+      img.src=e.target.result;
+    };
+    reader.onerror=rej;
+    reader.readAsDataURL(file);
+  });
+}
+function ptHTML(){
+  const list=partsAll().slice().reverse();
+  return`<h3>🌟 المشاركات والأعمال</h3>
+  <div class="ptbox" style="background:#fff;padding:14px;border-radius:16px;margin-bottom:14px">
+    <b>📸 أضيفي مشاركتكِ بالصورة:</b>
+    <input id="pt-title" maxlength="80" placeholder="عنوان المشاركة (مثال: ملخص البوابة الأولى)">
+    <textarea id="pt-desc" rows="2" maxlength="200" placeholder="وصف قصير لمشاركتكِ (اختياري)"></textarea>
+    <input id="pt-file" type="file" accept="image/*" style="padding:8px">
+    <div id="pt-err" style="color:var(--bad);font-weight:700"></div>
+    <button class="main" id="pt-send">نشر المشاركة ✨</button>
+  </div>`+(list.length?list.map(o=>`<div class="pcard">${o.img?`<img src="${o.img}" alt="" loading="lazy">`:""}<div><b>${esc(o.title)}</b>${o.desc?`<p>${esc(o.desc)}</p>`:""}<small>${esc(o.dn)} · ${esc(o.cls)} · ${new Date(o.t).toLocaleDateString("ar",{day:"numeric",month:"short"})}</small></div></div>`).join(""):`<div class="res">كوني أول من يشارك صورة عملها أو ملخصها 🌸</div>`);
+}
+
 const cmAll=()=>db.get("ep_comments",[]);
-function cmCheck(txt,all,uk){const t=txt.trim();if(t.length<3)return"اكتبي تعليقًا من ثلاثة أحرف على الأقل.";if(t.length>280)return"التعليق طويل، الحد الأقصى 280 حرفًا.";if(/(https?:|www\.|\.com|\.net|@)/i.test(t))return"لا نضيف روابط أو عناوين بريد في التعليقات.";if(/\d{7,}/.test(t.replace(/[\s-]/g,"")))return"لا نكتب أرقام هواتف في التعليقات.";if(/(.)\1{5,}/.test(t))return"اكتبي تعليقًا واضحًا دون تكرار الحروف.";const mine=all.filter(c=>c.uk===uk);if(mine.some(c=>c.text.trim().toLowerCase()===t.toLowerCase()))return"هذا التعليق مكرر.";if(mine.length&&Date.now()-mine[mine.length-1].t<30000)return"انتظري قليلًا قبل إرسال تعليق آخر.";return""}
-function cmPost(txt){const r=U.rec,all=cmAll(),err=cmCheck(txt,all,U.key);if(err)return err;const names=Object.values(users()).map(u=>u.name);all.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,text:txt.trim(),t:Date.now(),likes:[]});db.set("ep_comments",all);return""}
+function cmCheck(txt,all,uk){const t=txt.trim();if(t.length<3)return"اكتبي تعليقًا من ثلاثة أحرف على الأقل.";if(t.length>280)return"التعليق طويل، الحد الأقصى 280 حرفًا.";if(/(https?:|www\.|\.com|\.net|@)/i.test(t))return"لا نضيف روابط أو عناوين بريد في التعليقات.";if(/\d{7,}/.test(t.replace(/[\s-]/g,"")))return"لا نكتب أرقام هواتف في التعليقات.";if(/(.)\1{5,}/.test(t))return"اكتبي تعليقًا واضحًا دون تكرار الحروف.";const mine=all.filter(c=>c.uk===uk);if(mine.some(c=>c.text.trim().toLowerCase()===t.toLowerCase()))return"هذا التعليق مكرر.";return""}
+function cmPost(txt){const r=U.rec,all=cmAll(),err=cmCheck(txt,all,U.key);if(err)return err;const names=Object.values(users()).map(u=>u.name);const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,text:txt.trim(),t:Date.now(),likes:[]};all.push(item);db.set("ep_comments",all);bgSync("comment",item.id,item);return""}
 function cmLike(id){const all=cmAll(),c=all.find(x=>x.id===id);if(!c||c.likes.includes(U.key))return false;c.likes.push(U.key);db.set("ep_comments",all);return true}
 function cmList(mode){const a=cmAll().slice();return mode==="old"?a.sort((x,y)=>x.t-y.t):mode==="top"?a.sort((x,y)=>y.likes.length-x.likes.length||y.t-x.t):a.sort((x,y)=>y.t-x.t)}
-function p8(tab0){const r=U.rec;setTheme(7);let tab=tab0||"gem",sort="new";const B=sampleBoards();
+function p8(tab0){const r=U.rec;setTheme(7);let tab=tab0||"gem",sort="new";const B=liveBoards();
 const T=[["gem","💎 الجواهر","#e8896f"],["fast","⚡ الأسرع","#2a9bb0"],["cls","🏫 الفصول","#7e4fd0"],["gen","🌟 المراكز العامة","#4fae8c"],["pt","🌟 المشاركات","#4f72d6"],["cm","💬 الآراء","#d9768f"]];
-const NOTE='<div class="note">نموذج للشكل بأسماء افتراضية. تظهر هنا بيانات الطالبات الفعلية بعد ربط الخادم، بالاسم الأول والثاني مع الفصل ودون أي معدلات.</div>';
 const cmHTML=()=>{const l=cmList(sort),top=cmList("top").filter(c=>c.likes.length).slice(0,3),card=c=>`<div class="cmt"><div><b>${esc(c.dn)}</b> <small>${esc(c.cls)} · ${new Date(c.t).toLocaleDateString("ar",{day:"numeric",month:"short"})}</small></div><p>${esc(c.text)}</p><button class="lk" data-id="${c.id}" ${c.likes.includes(U.key)?"disabled":""}>${c.likes.includes(U.key)?"💗":"🤍"} ${c.likes.length}</button></div>`;
 return`<div class="cmbox"><textarea id="ct" rows="3" maxlength="280" placeholder="اكتبي رأيكِ أو اقتراحكِ عن المنصة…"></textarea><div id="ce" style="color:var(--bad);font-weight:700"></div><button class="main" id="cs2">إرسال</button></div>${top.length?`<h3>⭐ الأكثر إعجابًا</h3>${top.map(card).join("")}`:""}<h3>كل الآراء</h3><div class="stabs"><button class="stab ${sort==="new"?"on":""}" data-s="new">الأحدث</button><button class="stab ${sort==="old"?"on":""}" data-s="old">الأقدم</button><button class="stab ${sort==="top"?"on":""}" data-s="top">الأكثر إعجابًا</button></div>${l.length?l.map(card).join(""):'<div class="res">كوني أول من يكتب رأيًا 🌸</div>'}`};
-const body=()=>({gem:`<h3>💎 قائمة الجواهر</h3>${rowsHTML(B.gems,x=>x.v+" 💎")}`,fast:`<h3>⚡ قائمة الأسرع</h3><p style="font-size:13px">الترتيب بأفضل زمن لإجابة صحيحة، وتظهر الدقة بجانب الزمن حتى لا تتفوق السرعة على صحة الحل.</p>${rowsHTML(B.speed,x=>x.sec+" ث · ✔ "+x.acc+"%")}`,cls:`<h3>🏫 منافسة الفصول</h3><div class="pod">${[1,0,2].map(i=>`<div class="pd p${i}">${["🥇","🥈","🥉"][i]}<b>${B.cls[i].c}</b><span>${B.cls[i].v}</span></div>`).join("")}</div>${rowsHTML(B.cls.slice(3),x=>x.v)}<div class="note">درجة الفصل = 40% متوسط تقدم المشاركات + 30% نسبة من أكملن البوابات + 30% مستوى المشاركة في الأنشطة. تُحسب كلها كمتوسطات حتى لا يتفوق فصل لأن عدد طالباته أكبر، ولا يدخل الترتيب إلا فصل فيه ثلاث مشاركات على الأقل.</div>`,gen:`<h3>🌟 المراكز العامة</h3><div class="gc"><div style="--rc:#e8896f"><b>💎 الأكثر جواهر</b><span>${B.gems[0].n}</span></div><div style="--rc:#2a9bb0"><b>⚡ الأسرع</b><span>${B.speed[0].n} · ${B.speed[0].sec} ث</span></div><div style="--rc:#4fae8c"><b>🏅 أبرز الإنجازات</b><span>${B.gems.length} طالبة أكملن الرحلة</span></div><div style="--rc:#4f72d6"><b>📈 الأكثر تطورًا</b><span>تظهر عند توفر بيانات تقدم كافية</span></div></div>`,pt:ptHTML(),cm:cmHTML()})[tab];
-const draw=()=>{const col=T.find(t=>t[0]===tab)[2];cardX(`<h2>${r.cert?"انتهت رحلتك التعليمية، اكتشفي إنجازاتك وإنجازات زميلاتك":"المراكز والجواهر"}</h2><div class="own" style="background:${col}"><b>💎 ${jewels(r)}</b><span>جواهركِ</span><span>⚡ ${speedList(r).split("<br>")[0]}</span><span>${displayName(r.name,[])} · الفصل ${r.cls}</span></div><div class="stabs">${T.map(t=>`<button class="stab ${t[0]===tab?"on":""}" data-k="${t[0]}" style="--sc:${t[2]}">${t[1]}</button>`).join("")}</div><div class="pb" style="--pc:${col}">${tab==="cm"||tab==="pt"?"":NOTE}${body()}</div><p><button class="sec" id="hm3">الرئيسية</button></p>`);
-document.querySelectorAll(".stab[data-k]").forEach(b=>b.onclick=()=>{tab=b.dataset.k;if(tab==="pt"&&PARTS_URL)loadParts().then(draw);draw()});$("#hm3").onclick=()=>home();
+const body=()=>({
+  gem:`<h3>💎 قائمة الجواهر</h3>${rowsHTML(B.gems,x=>x.v+" 💎")}`,
+  fast:`<h3>⚡ قائمة الأسرع</h3><p style="font-size:13px">الترتيب بأفضل زمن لإجابة صحيحة مع نسبة الدقة.</p>${rowsHTML(B.speed,x=>x.sec+" ث · ✔ "+x.acc+"%")}`,
+  cls:`<h3>🏫 منافسة الفصول</h3>${B.cls.length>=3?`<div class="pod">${[1,0,2].map(i=>`<div class="pd p${i}">${["🥇","🥈","🥉"][i]}<b>${esc(B.cls[i].c)}</b><span>${B.cls[i].v}</span></div>`).join("")}</div>${rowsHTML(B.cls.slice(3),x=>x.v)}`:rowsHTML(B.cls,x=>x.v)}`,
+  gen:`<h3>🌟 المراكز العامة</h3><div class="gc"><div style="--rc:#e8896f"><b>💎 الأكثر جواهر</b><span>${B.gems[0]?esc(B.gems[0].n)+" ("+B.gems[0].v+" 💎)":"لا يوجد بعد"}</span></div><div style="--rc:#2a9bb0"><b>⚡ الأسرع</b><span>${B.speed[0]?esc(B.speed[0].n)+" · "+B.speed[0].sec+" ث":"لا يوجد بعد"}</span></div><div style="--rc:#4fae8c"><b>🏅 أبرز الإنجازات</b><span>${B.compCount} طالبة أكملن البوابات</span></div><div style="--rc:#4f72d6"><b>🏫 الفصل المتصدر</b><span>${B.cls[0]?esc(B.cls[0].c):"لا يوجد بعد"}</span></div></div>`,
+  pt:ptHTML(),
+  cm:cmHTML()
+})[tab];
+const draw=()=>{const col=T.find(t=>t[0]===tab)[2];cardX(`<h2>${r.cert?"انتهت رحلتك التعليمية، اكتشفي إنجازاتك وإنجازات زميلاتك":"المراكز والجواهر والمشاركات"}</h2><div class="own" style="background:${col}"><b>💎 ${jewels(r)}</b><span>جواهركِ</span><span>⚡ ${speedList(r).split("<br>")[0]}</span><span>${displayName(r.name,[])} · الفصل ${r.cls}</span></div><div class="stabs">${T.map(t=>`<button class="stab ${t[0]===tab?"on":""}" data-k="${t[0]}" style="--sc:${t[2]}">${t[1]}</button>`).join("")}</div><div class="pb" style="--pc:${col}">${body()}</div><p><button class="sec" id="hm3">الرئيسية</button></p>`);
+document.querySelectorAll(".stab[data-k]").forEach(b=>b.onclick=()=>{tab=b.dataset.k;draw()});$("#hm3").onclick=()=>home();
+if(tab==="pt"){
+  $("#pt-send").onclick=async()=>{
+    const title=$("#pt-title").value.trim(),desc=$("#pt-desc").value.trim(),f=$("#pt-file").files[0],E=t=>$("#pt-err").textContent=t;
+    if(!title)return E("اكتبي عنوانًا للمشاركة.");
+    if(!f)return E("اختاري صورة من جهازكِ أولًا.");
+    try{
+      const img=await resizeImage(f,720);
+      const names=Object.values(users()).map(u=>u.name);
+      const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,title,desc,img,t:Date.now()};
+      const all=partsAll();all.push(item);db.set("ep_parts",all);
+      bgSync("participation",item.id,{dn:item.dn,cls:item.cls,title:item.title,desc:item.desc,t:item.t});
+      sfx("win");draw();
+    }catch(e){E("تعذّر تحميل الصورة، جرّبي صورة أخرى.")}
+  };
+}
 if(tab==="cm"){document.querySelectorAll(".stab[data-s]").forEach(b=>b.onclick=()=>{sort=b.dataset.s;draw()});document.querySelectorAll(".lk").forEach(b=>b.onclick=()=>{if(cmLike(b.dataset.id)){sfx(true);draw()}});$("#cs2").onclick=()=>{const e=cmPost($("#ct").value);if(e){$("#ce").textContent=e;sfx(false)}else{sfx("win");draw()}}}};draw()}
+
 const STOPW=new Set(["من","في","على","ما","ماذا","هي","هو","كيف","لماذا","هل","عن","الي","ان","التي","الذي","هذا","هذه","مع","او","اشرحي","اشرح","لي","اريد","ابغي","وش","ايش","معني","مثال","امثله","the","is","a","an","of","to","and","are","do"]);
 function nz(w){return w.toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/^(وال|بال|لل|ال)/,"")}
 function toks(t){return(String(t).replace(/<[^>]+>/g," ").replace(/[\u064B-\u0652\u0640]/g,"").toLowerCase().match(/[a-z']+|[\u0621-\u064A]+/g)||[]).map(nz).filter(w=>w.length>1&&!STOPW.has(w))}
@@ -597,16 +769,7 @@ function jewels(r){let j=0;const A=r.act||{};Object.keys(A).forEach(k=>{if(/^\d+
 function chatReset(){const m=$("#msgs");if(m)m.innerHTML="";const c=$("#chips");if(c)c.innerHTML="";const ch=$("#chat");if(ch&&ch.classList)ch.classList.remove("show")}
 function addm(t,u,nosave){const d=document.createElement("div");d.className="m"+(u?" u":"");d.textContent=t;$("#msgs").append(d);if(d.scrollIntoView)d.scrollIntoView();if(U&&!nosave){U.rec.chat=U.rec.chat||[];U.rec.chat.push({u:u?1:0,t});if(U.rec.chat.length>40)U.rec.chat.shift();saveU()}}
 function lingoOpen(){$("#chat").classList.add("show");sfx("hello");speakAr("أهلًا، أنا لينجو");if(!$("#msgs").children.length){if(U&&U.rec.chat&&U.rec.chat.length)U.rec.chat.forEach(x=>addm(x.t,x.u,true));else addm("أهلًا! أنا لينجو 🤖 اختاري بوابة لأشرح لكِ دروسها، أو اكتبي سؤالكِ بكلماتكِ وسأجيب من محتوى المنصة.",0,true);renderChips("root")}}
-function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){r.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";rows.push(r);r=[]}else f+=c}if(f!==""||r.length){r.push(f);rows.push(r)}const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());return rows.filter(x=>x.some(v=>v.trim())).map(x=>{const o={};h.forEach((k,i)=>o[k]=(x[i]||"").trim());return o})}
-const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||"")?u:"";
-let PARTS=[];const SOURCES_URL="",PARTS_URL="";
-async function loadSheet(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("x");return parseCSV(await r.text())}
-async function loadSources(){if(!SOURCES_URL)return;try{const rows=await loadSheet(SOURCES_URL);RES.length=0;rows.forEach(o=>{const g=+o.gate-1;if(g>=0&&g<7&&o.title)RES.push({gate:g,ch:o.author||o.channel||"",title:o.title,desc:o.description||"",url:safeUrl(o.url),type:o.type||""})})}catch(e){}}
-async function loadParts(){if(!PARTS_URL)return;try{PARTS=(await loadSheet(PARTS_URL)).filter(o=>o.title).map(o=>({...o,img:safeUrl(o.image),url:safeUrl(o.url)}))}catch(e){}}
-function resHTML(g){const r=RES.filter(x=>x.gate===g);return r.length?r.map(x=>`<div class="res"><b>${esc(x.ch)}</b><br>${esc(x.title)}<br><small>${esc(x.desc)}</small>${x.url?`<br><a href="${x.url}" target="_blank" rel="noopener">فتح الرابط</a>`:""}</div>`).join(""):`<div class="res">سيتم إضافة المصادر التعليمية لاحقًا.</div>`}
-function ptHTML(){return`<h3>🌟 المشاركات والأعمال</h3>`+(PARTS.length?PARTS.map(o=>`<div class="pcard">${o.img?`<img src="${o.img}" alt="" loading="lazy">`:""}<div><b>${esc(o.title)}</b><p>${esc(o.description||"")}</p><small>${esc(o.display_name||"")}${o.date?" · "+esc(o.date):""}</small>${o.url?`<br><a href="${o.url}" target="_blank" rel="noopener">فتح العمل</a>`:""}</div></div>`).join(""):`<div class="res">ستُعرض هنا المشاركات والأعمال بعد إضافتها.</div><div class="note">تضيف المشرفة المشاركات حاليًا من ملف الجدول وتظهر بعد الحفظ. مشاركات الطالبات بالصور والفيديو تُضاف بعد ربط الخادم وتمر بمراجعة المشرفة.</div>`)}
 
-// LINGO
 const KB=[[["e السحرية","السحرية","magic","silent e","kite","cape","hope"],"استراتيجية e السحرية: حرف e في آخر الكلمة لا يُنطق، لكنه يجعل المتحرك قبله طويلًا ينطق باسمه. مثل cap ← cape وkit ← kite. وللقاعدة استثناءات مثل have وgive."],
 [["اسم الحرف","صوت الحرف","الفرق بين الاسم والصوت"],"لكل حرف اسم وصوت. اسم الحرف b هو «بي»، وصوته في كلمة مثل ball قصير. نقرأ الكلمات بأصوات حروفها وليس بأسمائها."],
 [["متحرك","ساكن","vowel","consonant"],"الحروف المتحركة خمسة: a e i o u، وبقية الحروف ساكنة. المقطع الصوتي يحتوي غالبًا على متحرك."],
@@ -654,17 +817,14 @@ const KB=[[["e السحرية","السحرية","magic","silent e","kite","cape"
 [["فقرة","paragraph","topic sentence","supporting","concluding","الجملة الرئيسية","الجملة الداعمة","الجملة الختامية","هرم الفقرة"],"الفقرة جمل مترابطة حول فكرة واحدة، وتتكون من: جملة رئيسية Topic Sentence تقدم الفكرة، وجمل داعمة Supporting Sentences تشرحها، وجملة ختامية Concluding Sentence تلخصها. استراتيجية هرم الفقرة: القمة الفكرة الرئيسية، الوسط التفاصيل والأمثلة، القاعدة الخاتمة."],
 [["أدوات الربط","and","but","because","so","also","first","then","finally"],"أدوات الربط: and للإضافة، وbut للتعارض، وbecause للسبب، وso للنتيجة، وalso بمعنى أيضًا، وFirst وThen وFinally لترتيب الأفكار."],
 [["ترقيم","علامات الترقيم","حرف كبير","الحروف الكبيرة","نقطة","فاصلة"],"نبدأ كل جملة بحرف كبير، ونكتب أسماء الأشخاص والأماكن وحرف I بحرف كبير، ونضع نقطة في نهاية الجملة الخبرية وعلامة استفهام في السؤال، والفاصلة بعد First وThen وFinally."],
-[["المعدل النهائي","الشهادة","شهادتي","تقييم الفقرة"],"المعدل النهائي هو مجموع النتائج الرسمية الثماني (البوابات السبع والفقرة) مقسومًا على 8، وتُستخدم أول نتيجة رسمية لكل بوابة. تُصدر الشهادة مرة واحدة بعد اعتماد الفقرة، ويمكنكِ تغيير قالبها فقط. وتقييم الفقرة آلي مساعد يمكن للمعلمة مراجعته."],
-[["جواهر","جوهرة","الجواهر","💎","مركز الجواهر"],"الجواهر تظهر في عدّاد أعلى الصفحة ويزيد فورًا عندما تُجيبين صح: جوهرة لكل إجابة صحيحة في تدريب الدرس، وجوهرة لكل نشاط صحيح في المختبر، وجوهرة لكل إجابة صحيحة في الاختبار الرسمي الأول (وجوهرتان لسؤال السرعة)، و5 جواهر عند إكمال كل بوابة، و10 عند اعتماد الفقرة، و20 عند إتمام الرحلة. تكرار الاختبار للتدريب لا يضيف جواهر."],
-[["موسيقى","صوت","كتم","مستوى الصوت","music"],"اضغطي زر «الصوت» أعلى الصفحة لاختيار الموسيقى: هادئ للتركيز، عفوي وممتع، حماسي للتحديات، أو خلفية خفيفة. الموسيقى لا تبدأ إلا عندما تضغطين تشغيل، ويمكنك كتم كل الأصوات وضبط مستوى الصوت."]];
-const NO=`عذرًا، لم أتمكن من العثور على إجابة موثوقة لهذا السؤال. يمكنك الرجوع إلى ${TEACH} أو إعداد المنصة سارة محمد للمساعدة.`;
-function ask(q){addm(q,1);addm(answer(q))}
-$("#lb").onclick=lingoOpen;
-$("#cx").onclick=()=>$("#chat").classList.remove("show");
-$("#cs").onclick=()=>{const v=$("#ci").value.trim();if(v){$("#ci").value="";ask(v)}};
-$("#snd").onclick=showSound;
-$("#sup").onclick=supEnter;
-welcome();loadSources();
-const GAS_URL = "https://script.google.com/macros/s/AKfycbywO0zKCltj4jttVWrtNO9zPVs6xUoYwhlMg-PW1Y6L2jmPO0_zwl8hytWY4aPKpyeh6w/exec";
+[["المعدل النهائي","الشهادة","شهادتي","تقييم الفقرة"],"المعدل النهائي هو مجموع النتائج الرسمية الثماني (البوابات السبع والفقرة) مقسومًا على 8، وتُستخدم أول نتيجة رسمية لكل بوابة. تُصدر الشهادة مرة واحدة بعد اعتماد الفقرة، ويمكنكِ تغيير قالبها فقط. وتقييم الفقرة آلي مساعد يمكن للمعلمة أو المشرفة مراجعته."],
+[["المراكز","الجواهر","قائمة الأسرع","تحديث الترتيب","جواهر"],"تُجمع الجواهر من الإجابات الصحيحة في التدريبات والمختبرات، والأسئلة الرسمية، وإكمال كل بوابة (+5)، واعتماد الفقرة (+10)، وإصدار الشهادة (+20). ويمكنكِ متابعة ترتيب الجواهر والأسرع والفصول مباشرة من قسم المراكز."],
+[["موسيقى","صوت","كتم","مستوى الصوت"],"من زر 🎵 الصوت في الشريط العلوي تختارين نمط الموسيقى الخلفية أو توقفينها، وتتحكمين بمستوى الصوت أو تكتمين الصوت بالكامل. ولا تعمل الموسيقى تلقائيًا عند فتح المنصة."]];
+const NO="لم أجد هذا السؤال في دروس المنصة. جرّبي أن تسألي بكلمة من عنوان الدرس أو اختاري من الأزرار بالأعلى.";
+$("#lb").onclick=()=>lingoOpen();$("#cx").onclick=()=>$("#chat").classList.remove("show");
+$("#cs").onclick=()=>{const q=$("#ci").value.trim();if(!q)return;$("#ci").value="";addm(q,1);addm(answer(q))};
+$("#ci").onkeydown=e=>{if(e.key==="Enter")$("#cs").click()};
+$("#snd").onclick=()=>showSound();
+$("#sup").onclick=()=>supEnter();
+welcome();
 </script></body></html>
-

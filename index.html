@@ -147,11 +147,12 @@ mark.p-top,mark.p-sup,mark.p-end{border-radius:6px;padding:0 4px}.p-top{backgrou
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbxknttEim0oTA6iCDPXD-P3xXfD4yIurN1gjLcfFjEOp0dkIM-s55T6Tmrou3dWSBCN/exec";
 let SYNCT=null;
-function bgSync(kind,key,data){
-  if(!GAS_URL)return;
+async function bgSync(kind,key,data){
+  if(!GAS_URL)return null;
   try{
-    fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"sync",kind,key,t:Date.now(),data})}).catch(()=>{});
-  }catch(e){}
+    const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"sync",kind,key,t:Date.now(),data})});
+    return await res.json();
+  }catch(e){return null}
 }
 function bgSyncSoon(){
   if(!GAS_URL||!U)return;
@@ -159,12 +160,25 @@ function bgSyncSoon(){
   SYNCT=setTimeout(()=>{
     try{
       const r=Object.assign({},U.rec);
-      delete r.chat;delete r.salt;delete r.h;
+      delete r.chat;
       r.jewels=jewels(U.rec);
       r.avg=avgOf(U.rec);
       bgSync("student",U.key,r);
     }catch(e){}
-  },1500);
+  },800);
+}
+async function fetchAllFromCloud(){
+  if(!GAS_URL)return false;
+  try{
+    const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"get_all_users"})});
+    const j=await res.json();
+    if(j&&j.ok&&j.users){
+      const merged=Object.assign({},users(),j.users);
+      db.set("ep_users",merged);
+      return true;
+    }
+  }catch(e){}
+  return false;
 }
 function popMsg(msg){
   const old=document.querySelector("#abx");if(old)old.remove();
@@ -234,7 +248,16 @@ if(n.split(" ").length<3)return E("اكتبي الاسم الثلاثي.");if(!/
 const us=users(),key=n.toLowerCase();
 if(m==1){if(us[key])return E("هذا الاسم مسجّل مسبقًا. استخدمي «لدي حساب» أو راجعي المشرفة.");
 const salt=crypto.randomUUID();us[key]={name:n,grade:$("#gr").value,cls:$("#cl").value,salt,h:await hash(p,salt),g:Array(7).fill(null),created:Date.now(),lastSeen:Date.now()};db.set("ep_users",us)}
-else{const r=us[key];if(!r||r.h!==await hash(p,r.salt))return E("الاسم أو كلمة المرور غير صحيحة.");if(r.suspended)return E("هذا الحساب موقوف مؤقتًا من المشرفة.")}
+else{let r=us[key];
+if(!r&&GAS_URL){
+  E("جاري البحث عن حسابكِ في السحابة...");
+  try{
+    const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"get_user",key})});
+    const j=await res.json();
+    if(j&&j.ok&&j.user){r=j.user;us[key]=r;db.set("ep_users",us)}
+  }catch(err){}
+}
+if(!r||r.h!==await hash(p,r.salt))return E("الاسم أو كلمة المرور غير صحيحة.");if(r.suspended)return E("هذا الحساب موقوف مؤقتًا من المشرفة.")}
 U={key,rec:users()[key]};saveU();chatReset();window.GJ=jewels(U.rec);home(m==1)}};
 F(1);$("#t1").onclick=()=>F(1);$("#t2").onclick=()=>F(2)}
 function foot(){return`<div class="foot"><b>المتوسطة الأولى والثانية بالخبر</b><br>ضمن مبادرة «مانحة خبرة»<br>إشراف ${TEACH}</div>`}
@@ -407,13 +430,13 @@ function supEnter(){
     const raw=$("#sp").value.trim();
     const val=raw.toLowerCase().replace(/\s+/g," ");
     if(!raw)return $("#se").textContent="أدخلي كلمة السر.";
-    $("#sg").disabled=true;$("#se").textContent="جاري التحقق...";
+    $("#sg").disabled=true;$("#se").textContent="جاري التحقق ومزامنة بيانات الطالبات...";
     try{
-      if(SUPH.includes(await hash(val,"ep-sup"))){$("#sg").disabled=false;return supPanel("stats")}
+      if(SUPH.includes(await hash(val,"ep-sup"))){await fetchAllFromCloud();$("#sg").disabled=false;return supPanel("stats")}
       if(GAS_URL){
         const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"verify_sup",password:raw})});
         const j=await res.json();
-        if(j&&j.ok){$("#sg").disabled=false;return supPanel("stats")}
+        if(j&&j.ok){await fetchAllFromCloud();$("#sg").disabled=false;return supPanel("stats")}
       }
       $("#sg").disabled=false;$("#se").textContent="كلمة السر غير صحيحة.";
     }catch(e){$("#sg").disabled=false;$("#se").textContent="كلمة السر غير صحيحة أو تعذر الاتصال."}
@@ -483,7 +506,7 @@ function supPanel(k){
 
   cardX(`<div class="stabs">${SUPS.map(x=>`<button class="stab ${x[0]===K?"on":""}" data-k="${x[0]}">${x[1]} ${x[2]}</button>`).join("")}</div><h2>${s[1]} ${s[2]}</h2><p>${s[3]}</p>${bodyHTML}<p style="margin-top:14px"><button class="sec" id="so">خروج من لوحة المشرفة</button></p>`);
   document.querySelectorAll(".stab").forEach(b=>b.onclick=()=>supPanel(b.dataset.k));
-  document.querySelectorAll("[data-delst]").forEach(b=>b.onclick=()=>{const us=users();delete us[b.dataset.delst];db.set("ep_users",us);supPanel("students")});
+  document.querySelectorAll("[data-delst]").forEach(b=>b.onclick=()=>{const k=b.dataset.delst;const us=users();delete us[k];db.set("ep_users",us);if(GAS_URL){fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"delete_user",key:k})}).catch(()=>{})}supPanel("students")});
   document.querySelectorAll("[data-delpt]").forEach(b=>b.onclick=()=>{const a=partsAll().filter(x=>x.id!==b.dataset.delpt);db.set("ep_parts",a);supPanel("mod")});
   document.querySelectorAll("[data-delcm]").forEach(b=>b.onclick=()=>{const a=cmAll().filter(x=>x.id!==b.dataset.delcm);db.set("ep_comments",a);supPanel("fb")});
   if($("#expcsv"))$("#expcsv").onclick=()=>{

@@ -165,7 +165,7 @@ function bgSyncSoon(){
       r.avg=avgOf(U.rec);
       bgSync("student",U.key,r);
     }catch(e){}
-  },800);
+  },100);
 }
 async function fetchAllFromCloud(){
   if(!GAS_URL)return false;
@@ -173,8 +173,7 @@ async function fetchAllFromCloud(){
     const res=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"get_all_users"})});
     const j=await res.json();
     if(j&&j.ok&&j.users){
-      const merged=Object.assign({},users(),j.users);
-      db.set("ep_users",merged);
+      db.set("ep_users",j.users);
       return true;
     }
   }catch(e){}

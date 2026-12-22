@@ -206,7 +206,7 @@ async function fetchOpinionsFromCloud() {
     });
     const j = await res.json();
     if (j && j.ok && Array.isArray(j.items)) {
-      db.set("ep_comments", j.items);
+db.set("ep_comments", j.items.map(x => ({ ...x, dn: x.dn || x.name || "طالبة", cls: x.cls || "", likes: Array.isArray(x.likes) ? x.likes : [], t: x.t || Date.now() })));
       return j.items;
     }
   } catch (e) {}

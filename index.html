@@ -184,6 +184,63 @@ function popMsg(msg){
   document.body.insertAdjacentHTML("beforeend",`<div id="abx" class="alertbox"><div class="card"><p style="font-weight:700">${esc(msg)}</p><button class="main" id="abok">حسنًا</button></div></div>`);
   $("#abok").onclick=()=>$("#abx").remove();
 }
+// --- إرسال وجلب الآراء من جوجل شيتس ---
+async function sendOpinionToCloud(item) {
+  if (!GAS_URL) return;
+  try {
+    await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "add_opinion", data: item })
+    });
+  } catch (e) {}
+}
+
+async function fetchOpinionsFromCloud() {
+  if (!GAS_URL) return null;
+  try {
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "get_opinions" })
+    });
+    const j = await res.json();
+    if (j && j.ok && Array.isArray(j.items)) {
+      db.set("ep_opinions", j.items);
+      return j.items;
+    }
+  } catch (e) {}
+  return null;
+}
+
+// --- إرسال وجلب المشاركات من جوجل شيتس ---
+async function sendPartToCloud(item) {
+  if (!GAS_URL) return;
+  try {
+    await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "add_part", data: item })
+    });
+  } catch (e) {}
+}
+
+async function fetchPartsFromCloud() {
+  if (!GAS_URL) return null;
+  try {
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "get_parts" })
+    });
+    const j = await res.json();
+    if (j && j.ok && Array.isArray(j.items)) {
+      db.set("ep_parts", j.items);
+      return j.items;
+    }
+  } catch (e) {}
+  return null;
+}
 
 const TEACH="إعداد وبرمجة الموقع الطالبة: سارة محمد<br>إشراف المعلمة الداعمة أ. عزيزة العنزي";
 const TH=[["#7e4fd0","#efe9fb","#d9ccf5","#3b1d70"],["#e8896f","#fff2ed","#fad5c8","#8f3820"],["#d9a73c","#fff8e6","#f7e2a6","#7a5408"],["#d9768f","#fff0f4","#f7ccd8","#82243e"],["#4f72d6","#eef2ff","#ced9fa","#223a85"],["#9a59c4","#f6edfc","#e2c9f5","#552378"],["#d68e32","#fff5e6","#f7dcad","#78470a"],["#2a9bb0","#eaf8fb","#c6ebf2","#145a68"]];
@@ -723,7 +780,7 @@ function ptHTML(){
 
 const cmAll=()=>db.get("ep_comments",[]);
 function cmCheck(txt,all,uk){const t=txt.trim();if(t.length<3)return"اكتبي تعليقًا من ثلاثة أحرف على الأقل.";if(t.length>280)return"التعليق طويل، الحد الأقصى 280 حرفًا.";if(/(https?:|www\.|\.com|\.net|@)/i.test(t))return"لا نضيف روابط أو عناوين بريد في التعليقات.";if(/\d{7,}/.test(t.replace(/[\s-]/g,"")))return"لا نكتب أرقام هواتف في التعليقات.";if(/(.)\1{5,}/.test(t))return"اكتبي تعليقًا واضحًا دون تكرار الحروف.";const mine=all.filter(c=>c.uk===uk);if(mine.some(c=>c.text.trim().toLowerCase()===t.toLowerCase()))return"هذا التعليق مكرر.";return""}
-function cmPost(txt){const r=U.rec,all=cmAll(),err=cmCheck(txt,all,U.key);if(err)return err;const names=Object.values(users()).map(u=>u.name);const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,text:txt.trim(),t:Date.now(),likes:[]};all.push(item);db.set("ep_comments",all);bgSync("comment",item.id,item);return""}
+function cmPost(txt){const r=U.rec,all=cmAll(),err=cmCheck(txt,all,U.key);if(err)return err;const names=Object.values(users()).map(u=>u.name);const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,text:txt.trim(),t:Date.now(),likes:[]};all.push(item);db.set("ep_comments",all);bgSync("comment",item.id,item);sendOpinionToCloud(item);return""}
 function cmLike(id){const all=cmAll(),c=all.find(x=>x.id===id);if(!c||c.likes.includes(U.key))return false;c.likes.push(U.key);db.set("ep_comments",all);return true}
 function cmList(mode){const a=cmAll().slice();return mode==="old"?a.sort((x,y)=>x.t-y.t):mode==="top"?a.sort((x,y)=>y.likes.length-x.likes.length||y.t-x.t):a.sort((x,y)=>y.t-x.t)}
 function p8(tab0){const r=U.rec;setTheme(7);let tab=tab0||"gem",sort="new";const B=liveBoards();
@@ -751,7 +808,7 @@ if(tab==="pt"){
       const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,title,desc,img,t:Date.now()};
       const all=partsAll();all.push(item);db.set("ep_parts",all);
       bgSync("participation",item.id,{dn:item.dn,cls:item.cls,title:item.title,desc:item.desc,t:item.t});
-      sfx("win");draw();
+      sendPartToCloud(item);sfx("win");draw();
     }catch(e){E("تعذّر تحميل الصورة، جرّبي صورة أخرى.")}
   };
 }

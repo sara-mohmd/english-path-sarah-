@@ -206,7 +206,7 @@ async function fetchOpinionsFromCloud() {
     });
     const j = await res.json();
     if (j && j.ok && Array.isArray(j.items)) {
-      db.set("ep_opinions", j.items);
+      db.set("ep_comments", j.items);
       return j.items;
     }
   } catch (e) {}
@@ -783,7 +783,7 @@ function cmCheck(txt,all,uk){const t=txt.trim();if(t.length<3)return"اكتبي 
 function cmPost(txt){const r=U.rec,all=cmAll(),err=cmCheck(txt,all,U.key);if(err)return err;const names=Object.values(users()).map(u=>u.name);const item={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),uk:U.key,dn:displayName(r.name,names),cls:r.grade+" / "+r.cls,text:txt.trim(),t:Date.now(),likes:[]};all.push(item);db.set("ep_comments",all);bgSync("comment",item.id,item);sendOpinionToCloud(item);return""}
 function cmLike(id){const all=cmAll(),c=all.find(x=>x.id===id);if(!c||c.likes.includes(U.key))return false;c.likes.push(U.key);db.set("ep_comments",all);return true}
 function cmList(mode){const a=cmAll().slice();return mode==="old"?a.sort((x,y)=>x.t-y.t):mode==="top"?a.sort((x,y)=>y.likes.length-x.likes.length||y.t-x.t):a.sort((x,y)=>y.t-x.t)}
-function p8(tab0){const r=U.rec;setTheme(7);let tab=tab0||"gem",sort="new";const B=liveBoards();
+function p8(tab0){fetchOpinionsFromCloud().then(()=>draw());fetchPartsFromCloud().then(()=>draw());const r=U.rec;setTheme(7);let tab=tab0||"gem",sort="new";const B=liveBoards();
 const T=[["gem","💎 الجواهر","#e8896f"],["fast","⚡ الأسرع","#2a9bb0"],["cls","🏫 الفصول","#7e4fd0"],["gen","🌟 المراكز العامة","#4fae8c"],["pt","🌟 المشاركات","#4f72d6"],["cm","💬 الآراء","#d9768f"]];
 const cmHTML=()=>{const l=cmList(sort),top=cmList("top").filter(c=>c.likes.length).slice(0,3),card=c=>`<div class="cmt"><div><b>${esc(c.dn)}</b> <small>${esc(c.cls)} · ${new Date(c.t).toLocaleDateString("ar",{day:"numeric",month:"short"})}</small></div><p>${esc(c.text)}</p><button class="lk" data-id="${c.id}" ${c.likes.includes(U.key)?"disabled":""}>${c.likes.includes(U.key)?"💗":"🤍"} ${c.likes.length}</button></div>`;
 return`<div class="cmbox"><textarea id="ct" rows="3" maxlength="280" placeholder="اكتبي رأيكِ أو اقتراحكِ عن المنصة…"></textarea><div id="ce" style="color:var(--bad);font-weight:700"></div><button class="main" id="cs2">إرسال</button></div>${top.length?`<h3>⭐ الأكثر إعجابًا</h3>${top.map(card).join("")}`:""}<h3>كل الآراء</h3><div class="stabs"><button class="stab ${sort==="new"?"on":""}" data-s="new">الأحدث</button><button class="stab ${sort==="old"?"on":""}" data-s="old">الأقدم</button><button class="stab ${sort==="top"?"on":""}" data-s="top">الأكثر إعجابًا</button></div>${l.length?l.map(card).join(""):'<div class="res">كوني أول من يكتب رأيًا 🌸</div>'}`};

@@ -734,12 +734,11 @@ function liveBoards(){
   const cmap={};
   sts.forEach(x=>{
     const r=x.rec,ck=r.grade+" / "+r.cls;
-    if(!cmap[ck])cmap[ck]={c:ck,n:0,doneSum:0,actSum:0};
+    if(!cmap[ck])cmap[ck]={c:ck,n:0,gemSum:0};
     cmap[ck].n++;
-    cmap[ck].doneSum+=(r.g.filter(v=>v!=null).length/7);
-    cmap[ck].actSum+=Math.min(1,Object.keys(r.act||{}).length/10);
+    cmap[ck].gemSum+=jewels(r);
   });
-  const cls=Object.values(cmap).map(c=>({c:c.c,v:Math.round(100*(0.6*(c.doneSum/c.n)+0.4*(c.actSum/c.n)))})).sort((a,b)=>b.v-a.v);
+  const cls=Object.values(cmap).map(c=>({c:c.c,v:c.gemSum})).sort((a,b)=>b.v-a.v);
   const compCount=sts.filter(x=>x.rec.cert||x.rec.g.every(v=>v!=null)).length;
   return{gems,speed,cls,compCount};
 }
